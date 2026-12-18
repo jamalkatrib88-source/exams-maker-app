@@ -2,160 +2,516 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>صانع النماذج الامتحانية الذكي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>صانع الامتحانات برو 3D</title>
   <style>
     :root {
-      --bg: #f7f5f0;
+      --bg: #f6f1e7;
+      --bg-grad: radial-gradient(circle at top right, #fff8eb 0%, #f4ecdc 55%, #ebe0ca 100%);
       --card: #ffffff;
-      --primary: #b45309;
-      --primary-dark: #92400e;
+      --card-soft: #fffdf9;
+      --primary: #c2590a;
+      --primary-2: #ea8c1b;
+      --primary-dark: #8a3a04;
+      --primary-shadow: #783204;
       --accent: #fef3c7;
+      --accent-border: #f59e0b;
       --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --muted: #64748b;
+      --border: #e5dfd3;
       --danger: #dc2626;
+      --danger-shadow: #991b1b;
       --success: #15803d;
-      --radius: 14px;
+      --success-shadow: #14532d;
+      --info: #1d4ed8;
+      --clay-shadow: 0 10px 24px -6px rgba(120, 50, 4, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(138, 58, 4, 0.22);
+      --radius: 20px;
+    }
+
+    body[data-theme="emerald"] {
+      --bg: #eef7f2;
+      --bg-grad: radial-gradient(circle at top right, #f3fcf7 0%, #e4f3eb 55%, #d6ebdf 100%);
+      --primary: #0f766e;
+      --primary-2: #14b8a6;
+      --primary-dark: #115e59;
+      --primary-shadow: #0b4a46;
+      --accent: #ccfbf1;
+      --accent-border: #14b8a6;
+      --border: #d1e7dd;
+      --clay-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.15), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    body[data-theme="sapphire"] {
+      --bg: #eef3fb;
+      --bg-grad: radial-gradient(circle at top right, #f5f9ff 0%, #e4eefc 55%, #d6e4f9 100%);
+      --primary: #1d4ed8;
+      --primary-2: #3b82f6;
+      --primary-dark: #1e40af;
+      --primary-shadow: #172f7e;
+      --accent: #dbeafe;
+      --accent-border: #3b82f6;
+      --border: #d4e0f4;
+      --clay-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(29, 78, 216, 0.22);
+    }
+
+    body[data-theme="coral"] {
+      --bg: #fbf1ee;
+      --bg-grad: radial-gradient(circle at top right, #fff7f5 0%, #f8e7e1 55%, #f1d8d0 100%);
+      --primary: #be3a2b;
+      --primary-2: #ef6c57;
+      --primary-dark: #93281d;
+      --primary-shadow: #701c13;
+      --accent: #fee2e2;
+      --accent-border: #f87171;
+      --border: #edd7d0;
+      --clay-shadow: 0 10px 24px -6px rgba(190, 58, 43, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(190, 58, 43, 0.22);
+    }
+
+    body[data-theme="slate"] {
+      --bg: #eef0f6;
+      --bg-grad: radial-gradient(circle at top right, #f8f9fc 0%, #e6e9f2 55%, #d8ddeb 100%);
+      --primary: #4338ca;
+      --primary-2: #6366f1;
+      --primary-dark: #312e81;
+      --primary-shadow: #231f63;
+      --accent: #e0e7ff;
+      --accent-border: #6366f1;
+      --border: #d8dce8;
+      --clay-shadow: 0 10px 24px -6px rgba(67, 56, 202, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(67, 56, 202, 0.22);
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
     body {
-      margin: 0;
-      padding: 14px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      padding: max(18px, env(safe-area-inset-top)) 12px max(96px, calc(84px + env(safe-area-inset-bottom))) 12px;
     }
 
-    .container {
-      max-width: 560px;
-      margin: 0 auto 60px auto;
+    body.student-only {
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      max-width: 580px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .header {
-      background: linear-gradient(135deg, #b45309, #d97706);
+    /* 3D Hero Header */
+    .hero-bar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-2) 100%);
       color: #fff;
-      padding: 18px;
-      border-radius: var(--radius);
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
+      padding: 16px 18px;
+      border-radius: 22px;
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.22), inset 0 2px 1px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .header h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.25rem;
+    .hero-bar::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      top: -55px;
+      left: -35px;
+      pointer-events: none;
     }
 
-    .header p {
+    .hero-title {
       margin: 0;
-      font-size: 0.86rem;
-      opacity: 0.94;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
+    .hero-sub {
+      margin: 2px 0 0 0;
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    /* 3D Page Container & Transitions */
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: pagePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active {
+      display: flex;
+    }
+
+    @keyframes pagePop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 3D Clay Cards */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--clay-shadow);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 9px;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1rem;
+      font-weight: 800;
       color: var(--primary-dark);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--primary-2), var(--primary));
+      color: #fff;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 var(--primary-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
     }
 
     label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 5px;
+      color: var(--text);
     }
 
     input[type="text"],
     input[type="password"],
     input[type="number"],
+    input[type="tel"],
+    input[type="url"],
     select,
     textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      font-size: 0.94rem;
+      background: var(--card-soft);
       color: var(--text);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 140, 27, 0.16), inset 0 2px 5px rgba(0, 0, 0, 0.03);
     }
 
     textarea {
-      min-height: 75px;
+      min-height: 70px;
       resize: vertical;
     }
 
-    .row-inline {
-      display: flex;
-      gap: 10px;
-      align-items: center;
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .row-inline > div {
+    /* 3D Tactile Push Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--primary-2) 0%, var(--primary) 100%);
+      color: #fff;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--primary-shadow), 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent) 100%);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: 0 4px 0 rgba(180, 83, 9, 0.25);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      box-shadow: 0 1px 0 rgba(180, 83, 9, 0.25);
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--success-shadow), 0 8px 16px rgba(21, 128, 61, 0.22);
+    }
+
+    .btn-success:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--success-shadow);
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--danger-shadow);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive 3D Preset Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8f6f2 100%);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d6d3cd;
+      transition: all 0.14s;
+      user-select: none;
+    }
+
+    .chip:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #d6d3cd;
+    }
+
+    .chip.selected {
+      background: linear-gradient(180deg, var(--primary-2) 0%, var(--primary) 100%);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 0 var(--primary-shadow);
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .blueprint-card {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+      box-shadow: 0 4px 0 #dcd6ca;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.14s;
+    }
+
+    .blueprint-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #dcd6ca;
+    }
+
+    .blueprint-card.selected {
+      border-color: var(--primary);
+      background: var(--accent);
+      box-shadow: 0 4px 0 var(--accent-border);
+    }
+
+    .blueprint-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
+
+    .blueprint-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 3D Steppers for Counts & Marks */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+    }
+
+    .stepper-label {
+      font-weight: 800;
+      font-size: 0.88rem;
       flex: 1;
     }
 
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #fff 0%, #f1ede6 100%);
+      box-shadow: 0 2px 0 #cfc8bc;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .step-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .mark-mini {
+      width: 58px !important;
+      padding: 6px 8px !important;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem !important;
+    }
+
+    /* Upload Dropzone */
+    .upload-zone {
+      border: 2px dashed var(--accent-border);
+      background: linear-gradient(180deg, var(--card-soft), var(--accent));
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .upload-zone:active {
+      transform: scale(0.99);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-primary:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: var(--accent);
+    .upload-zone strong {
+      display: block;
       color: var(--primary-dark);
-      border: 1px solid #fcd34d;
-    }
-
-    .btn-danger-sm {
-      background: #fee2e2;
-      color: var(--danger);
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+      font-size: 0.95rem;
     }
 
     .file-list {
@@ -171,8 +527,8 @@
       background: #f9fafb;
       border: 1px solid var(--border);
       padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
       gap: 8px;
     }
 
@@ -180,293 +536,961 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .summary-box {
-      background: var(--accent);
-      border: 1px solid #f59e0b;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #78350f;
-      text-align: center;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
     }
 
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
+    .summary-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, #fff 100%);
+      border: 2px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.93rem;
+      color: var(--primary-dark);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8);
     }
 
     .status {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
       display: none;
       word-break: break-word;
+      white-space: pre-wrap;
     }
 
-    .status.info {
-      display: block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
+    .status.info { display: block; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; }
+    .status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; }
+    .status.success { display: block; background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; }
 
-    .status.error {
-      display: block;
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .status.success {
-      display: block;
-      background: #f0fdf4;
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-
+    /* Editor Question Cards */
     .q-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05), inset 0 2px 0 #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .badge-primary { background: var(--accent); color: var(--primary-dark); }
+    .badge-green { background: #dcfce7; color: #166534; }
+
+    .q-text {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .q-opts {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.9rem;
+    }
+
+    .answer-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: #14532d;
+    }
+
+    /* Interactive 3D Quiz Player */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-2), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f9f7f3 100%);
+      box-shadow: 0 4px 0 #d6d3cd;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #d6d3cd;
+    }
+
+    .quiz-option .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: var(--accent);
+      box-shadow: 0 4px 0 var(--accent-border);
+    }
+
+    .quiz-option.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .quiz-option.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #991b1b;
+    }
+
+    /* Celebration Score Ring */
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 6px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--primary) var(--pct, 0%), #e5e7eb 0%);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      position: relative;
+    }
+
+    .score-ring-inner {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .score-pct {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Export Grid */
+    .export-card {
       padding: 13px;
-      background: #fcfcfb;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #fff 0%, #faf8f4 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .q-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.78rem;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #e5e7eb;
-      color: #374151;
-      font-weight: 700;
-    }
-
-    .badge-mark {
-      background: var(--accent);
+    .export-title {
+      font-weight: 800;
+      font-size: 0.94rem;
       color: var(--primary-dark);
     }
 
-    .q-text {
-      font-weight: 700;
-      font-size: 0.98rem;
+    .preview-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .q-options {
-      margin: 0;
-      padding-right: 20px;
-      font-size: 0.93rem;
+    .a4-preview-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
-    .answer-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      color: #14532d;
+    /* Fixed 3D Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 10px max(10px, env(safe-area-inset-bottom)) 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+    }
+
+    .bottom-nav-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: all 0.18s;
+    }
+
+    .nav-item .nav-ic {
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(180deg, var(--primary-2) 0%, var(--primary) 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--primary-shadow), 0 6px 12px rgba(0, 0, 0, 0.14);
+      transform: translateY(-3px);
+    }
+
+    /* Theme Swatches */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      padding: 10px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn.active {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Bank Item */
+    .bank-item {
+      padding: 11px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      font-size: 0.74rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px;
+      border-radius: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 180px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2000;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 3px;
+    .loader-bar {
+      height: 6px;
+      width: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .loader-bar.active {
+      display: block;
+    }
+
+    .loader-bar::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, var(--primary-2), var(--primary));
+      border-radius: 999px;
+      animation: slideLoad 1.1s infinite ease-in-out;
+    }
+
+    @keyframes slideLoad {
+      0% { transform: translateX(140%); }
+      100% { transform: translateX(-240%); }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>صانع النماذج الامتحانية الذكي</h1>
-      <p>الإصدار 1.0 — رفع الصور وملفات PDF وتوليد الأسئلة</p>
+<body data-theme="amber">
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top 3D Hero Header -->
+    <div class="hero-bar" id="heroBar">
+      <div>
+        <h1 class="hero-title" id="heroTitle">صانع الامتحانات برو 3D</h1>
+        <p class="hero-sub" id="heroSub">تصميم • تفاعل • تصدير PDF وصور ورابط للطلاب</p>
+      </div>
+      <div class="hero-pill" id="heroBadge">V2.0 PRO</div>
     </div>
 
-    <!-- 1. إعدادات المفتاح والنموذج -->
-    <div class="card">
-      <h2 class="card-title">1. إعدادات الاتصال (تُحفظ على جهازك فقط)</h2>
-      <div>
-        <label for="apiKey">مفتاح Gemini API</label>
-        <input type="password" id="apiKey" placeholder="الصق المفتاح الذي يبدأ بـ AIza..." />
-        <div class="hint">يُحفظ المفتاح محلياً في هاتفك فقط ولا يُرفع إلى GitHub أو أي خادم وسيط.</div>
-      </div>
-
-      <div>
-        <label for="modelSelect">نموذج الذكاء الاصطناعي (الفئة المجانية)</label>
-        <select id="modelSelect">
-          <option value="gemini-4-hydrogen">gemini-4-hydrogen (الأحدث — مجاني)</option>
-          <option value="gemini-3.8-flash">gemini-3.8-flash (بديل قوي ومستقر — مجاني)</option>
-          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (خفيف وسريع — مجاني)</option>
-        </select>
-      </div>
-
-      <button class="btn btn-secondary" id="saveSettingsBtn">حفظ المفتاح والإعدادات</button>
-      <div id="settingsStatus" class="status"></div>
-    </div>
-
-    <!-- 2. رفع الملفات -->
-    <div class="card">
-      <h2 class="card-title">2. رفع المادة الدراسية (صور أو PDF)</h2>
-      <div>
-        <label for="fileInput">اختر صوراً من المعرض/الكاميرا أو ملفات PDF</label>
-        <input type="file" id="fileInput" accept="image/*,application/pdf" multiple />
-        <div class="hint">تُضغط الصور تلقائياً لتسريع الإرسال. يُفضل ألا يتجاوز إجمالي الحجم 12 ميغابايت.</div>
-      </div>
-      <div id="fileList" class="file-list"></div>
-    </div>
-
-    <!-- 3. شروط النموذج الامتحاني -->
-    <div class="card">
-      <h2 class="card-title">3. ضبط شروط النموذج الامتحاني</h2>
-
-      <div>
-        <label for="examTitleInput">عنوان الامتحان أو المادة (اختياري)</label>
-        <input type="text" id="examTitleInput" placeholder="مثال: مذاكرة علوم - الصف الرابع" />
-      </div>
-
-      <div class="row-inline">
-        <div>
-          <label for="mcqCount">اختيار من متعدد (العدد)</label>
-          <input type="number" id="mcqCount" min="0" max="50" value="3" />
+    <!-- ===================================================== -->
+    <!-- PAGE 1: AI GENERATOR (المصنع الذكي - بدون كتابة)      -->
+    <!-- ===================================================== -->
+    <section class="page-view active" id="page-factory">
+      <!-- 1. رفع المادة -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">📄</span>1. رفع المادة (صور أو PDF)</h2>
+          <button class="btn btn-secondary btn-sm" id="clearFilesBtn">مسح الكل</button>
         </div>
-        <div>
-          <label for="mcqMark">الدرجة لكل سؤال</label>
-          <input type="number" id="mcqMark" min="0.5" max="20" step="0.5" value="2" />
-        </div>
+
+        <label class="upload-zone" for="fileInput">
+          <strong>📷 اضغط لاختيار صور الصفحات أو ملفات PDF</strong>
+          <span class="hint">ضغط تلقائي ذكي للصور لتسريع القراءة (يدعم حتى 15 ميغابايت)</span>
+          <input type="file" id="fileInput" accept="image/*,application/pdf" multiple class="hidden" />
+        </label>
+
+        <div id="fileList" class="file-list"></div>
       </div>
 
-      <div class="row-inline">
-        <div>
-          <label for="tfCount">صح وخطأ (العدد)</label>
-          <input type="number" id="tfCount" min="0" max="50" value="2" />
+      <!-- 2. قوالب جاهزة بضغطة زر -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">⚡</span>2. قوالب جاهزة بضغطة زر (بدون كتابة)</h2>
         </div>
-        <div>
-          <label for="tfMark">الدرجة لكل سؤال</label>
-          <input type="number" id="tfMark" min="0.5" max="20" step="0.5" value="1" />
-        </div>
-      </div>
 
-      <div class="row-inline">
-        <div>
-          <label for="essayCount">مقالي / قصير (العدد)</label>
-          <input type="number" id="essayCount" min="0" max="50" value="0" />
+        <label>اختر قالب الامتحان:</label>
+        <div class="blueprint-grid" id="blueprintGrid">
+          <div class="blueprint-card selected" data-bp="quick">
+            <div class="blueprint-title">مذاكرة سريعة</div>
+            <div class="blueprint-sub">5 أسئلة • 10 درجات</div>
+          </div>
+          <div class="blueprint-card" data-bp="short">
+            <div class="blueprint-title">اختبار قصير</div>
+            <div class="blueprint-sub">10 أسئلة • 20 درجة</div>
+          </div>
+          <div class="blueprint-card" data-bp="mid">
+            <div class="blueprint-title">امتحان نصفي</div>
+            <div class="blueprint-sub">15 سؤالاً • 40 درجة</div>
+          </div>
+          <div class="blueprint-card" data-bp="final">
+            <div class="blueprint-title">امتحان شامل</div>
+            <div class="blueprint-sub">20 سؤالاً • 100 درجة</div>
+          </div>
         </div>
-        <div>
-          <label for="essayMark">الدرجة لكل سؤال</label>
-          <input type="number" id="essayMark" min="0.5" max="20" step="0.5" value="3" />
+
+        <label style="margin-top:4px;">المرحلة الدراسية:</label>
+        <div class="chip-group" id="stageChips">
+          <button type="button" class="chip" data-stage="المرحلة الابتدائية المبكرة (صف 1-3)">ابتدائي مبكر</button>
+          <button type="button" class="chip selected" data-stage="المرحلة الابتدائية العليا (صف 4-6)">ابتدائي عليا</button>
+          <button type="button" class="chip" data-stage="المرحلة الإعدادية (صف 7-9)">إعدادي</button>
+          <button type="button" class="chip" data-stage="المرحلة الثانوية">ثانوي</button>
+          <button type="button" class="chip" data-stage="المرحلة الجامعية والأكاديمية">جامعي</button>
+        </div>
+
+        <label style="margin-top:4px;">مستوى الصعوبة:</label>
+        <div class="chip-group" id="diffChips">
+          <button type="button" class="chip selected" data-diff="متدرج (40% سهل، 40% متوسط، 20% صعب)">متدرج ذكي</button>
+          <button type="button" class="chip" data-diff="سهل ومباشر">سهل ومباشر</button>
+          <button type="button" class="chip" data-diff="متوسط">متوسط</button>
+          <button type="button" class="chip" data-diff="صعب وتفكير ناقد">صعب وتحدٍّ</button>
         </div>
       </div>
 
-      <div id="totalsBox" class="summary-box">
-        الإجمالي: 5 أسئلة | المجموع الكلي: 8 درجات
+      <!-- 3. تخصيص العدد والدرجات باللمس -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🎛️</span>3. ضبط العدد والدرجات باللمس</h2>
+        </div>
+
+        <div class="stepper-row">
+          <div class="stepper-label">اختيار من متعدد</div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" data-step="mcq" data-dir="-1">−</button>
+            <span class="step-val" id="mcqCountVal">3</span>
+            <button type="button" class="step-btn" data-step="mcq" data-dir="1">+</button>
+            <span class="hint">×</span>
+            <input type="number" id="mcqMark" class="mark-mini" value="2" min="0.5" step="0.5" />
+          </div>
+        </div>
+
+        <div class="stepper-row">
+          <div class="stepper-label">صح وخطأ</div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" data-step="tf" data-dir="-1">−</button>
+            <span class="step-val" id="tfCountVal">2</span>
+            <button type="button" class="step-btn" data-step="tf" data-dir="1">+</button>
+            <span class="hint">×</span>
+            <input type="number" id="tfMark" class="mark-mini" value="2" min="0.5" step="0.5" />
+          </div>
+        </div>
+
+        <div class="stepper-row">
+          <div class="stepper-label">أكمل الفراغ</div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" data-step="fill" data-dir="-1">−</button>
+            <span class="step-val" id="fillCountVal">0</span>
+            <button type="button" class="step-btn" data-step="fill" data-dir="1">+</button>
+            <span class="hint">×</span>
+            <input type="number" id="fillMark" class="mark-mini" value="2" min="0.5" step="0.5" />
+          </div>
+        </div>
+
+        <div class="stepper-row">
+          <div class="stepper-label">مقالي / علّل</div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" data-step="essay" data-dir="-1">−</button>
+            <span class="step-val" id="essayCountVal">0</span>
+            <button type="button" class="step-btn" data-step="essay" data-dir="1">+</button>
+            <span class="hint">×</span>
+            <input type="number" id="essayMark" class="mark-mini" value="4" min="0.5" step="0.5" />
+          </div>
+        </div>
+
+        <div class="summary-banner" id="totalsBox">الإجمالي: 5 أسئلة | المجموع الكلي: 10 درجات</div>
       </div>
 
-      <div>
-        <label for="difficultySelect">مستوى الصعوبة</label>
-        <select id="difficultySelect">
-          <option value="متدرج (40% سهل، 40% متوسط، 20% صعب)">متدرج (سهل + متوسط + صعب)</option>
-          <option value="سهل ومباشر">سهل ومباشر</option>
-          <option value="متوسط">متوسط</option>
-          <option value="صعب وتفكير ناقد">صعب (تحدٍّ واستنتاج)</option>
-        </select>
+      <!-- 4. برومبتات وتوجيهات جاهزة -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">✨</span>4. برومبتات جاهزة (اختر باللمس)</h2>
+        </div>
+
+        <div class="chip-group" id="promptChips">
+          <button type="button" class="chip selected" data-prompt="اعتمد فقط على المعلومات الموجودة في الملفات المرفوعة دون معلومات خارجية، مع إعادة صياغة الأسئلة بأسلوب تربوي متقن.">الالتزام بالمادة المرفوعة فقط</button>
+          <button type="button" class="chip selected" data-prompt="غطِّ جميع الصفحات والأفكار الرئيسية المرفوعة بالتوازن.">شمول كل الصفحات</button>
+          <button type="button" class="chip" data-prompt="أضف التشكيل (الحركات) للكلمات العربية الصعبة والملتبسة.">تشكيل الكلمات الصعبة</button>
+          <button type="button" class="chip" data-prompt="استخدم لغة عربية مبسطة وواضحة جداً ومناسبة للطلاب.">لغة بسيطة ومباشرة</button>
+          <button type="button" class="chip" data-prompt="ركّز على أسئلة الفهم والتطبيق والاستنتاج وليس الحفظ الآلي فقط.">فهم واستنتاج</button>
+          <button type="button" class="chip" data-prompt="اجعل المشتتات في الاختيار من متعدد منطقية وتجنب الصياغات الغامضة أو الخادعة.">تجنب الخيارات المربكة</button>
+          <button type="button" class="chip selected" data-prompt="أضف تعليلاً تعليمياً قصيراً ومفيداً لكل إجابة نموذجية.">إضافة تعليل تعليمي</button>
+          <button type="button" class="chip" data-prompt="رتّب الأسئلة تدريجياً من الأسهل إلى الأصعب.">تدرّج من السهل للصعب</button>
+          <button type="button" class="chip" data-prompt="اعتمد صياغة امتحانية رسمية وزارية دقيقة.">صياغة رسمية وزارية</button>
+        </div>
+
+        <div>
+          <label for="examTitleInput">عنوان الامتحان (اختياري — يُستنتج تلقائياً إن تُرك فارغاً)</label>
+          <input type="text" id="examTitleInput" placeholder="مثال: مذاكرة الوحدة الثانية — العلوم" />
+        </div>
+
+        <div>
+          <label for="extraNotes">ملاحظة إضافية (اختياري)</label>
+          <textarea id="extraNotes" placeholder="اتركه فارغاً إذا اكتفيت بالبرومبتات الجاهزة أعلاه..."></textarea>
+        </div>
+
+        <div class="loader-bar" id="genLoader"></div>
+        <button class="btn btn-primary" id="generateBtn">🚀 توليد النموذج الامتحاني الذكي</button>
+        <div id="genStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 2: EDITOR & EXAM BANK (المحرر وبنك النماذج)      -->
+    <!-- ===================================================== -->
+    <section class="page-view" id="page-editor">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">✏️</span>محرر النموذج الحالي</h2>
+          <span class="badge badge-primary" id="editorStatsBadge">0 سؤال</span>
+        </div>
+
+        <div id="editorEmptyMsg" class="status info" style="display:block;">
+          لا يوجد نموذج مفتوح حالياً. انتقل إلى تبويب «المصنع» لتوليد نموذج من صورك أو اختر نموذجاً من بنك النماذج بالأسفل.
+        </div>
+
+        <div id="editorControls" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label for="editExamTitle">عنوان النموذج</label>
+            <input type="text" id="editExamTitle" />
+          </div>
+          <div class="row-2">
+            <button class="btn btn-success btn-sm" style="width:100%;" id="saveToBankBtn">💾 حفظ في بنك النماذج</button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" id="addManualQBtn">➕ إضافة سؤال يدوي</button>
+          </div>
+          <div class="row-2">
+            <button class="btn btn-primary btn-sm" style="width:100%;" id="goQuizFromEditorBtn">🎮 جرّب الاختبار الآن</button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" id="goExportFromEditorBtn">📤 تصدير ورابط الطلاب</button>
+          </div>
+          <div id="editorStatus" class="status"></div>
+        </div>
+
+        <div id="editorQuestionsList" class="file-list"></div>
       </div>
 
-      <label class="checkbox-row">
-        <input type="checkbox" id="strictMode" checked />
-        <span>الالتزام الحرفي بالمادة المرفوعة فقط (منع المعلومات الخارجية)</span>
-      </label>
+      <!-- بنك النماذج المحفوظة -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">📚</span>بنك النماذج المحفوظة</h2>
+          <span class="badge" id="bankCountBadge">0</span>
+        </div>
+        <div id="bankList" class="file-list"></div>
+      </div>
+    </section>
 
-      <div>
-        <label for="extraNotes">ملاحظات إضافية للمعلم (اختياري)</label>
-        <textarea id="extraNotes" placeholder="مثال: لغة بسيطة تناسب المرحلة الابتدائية، مع تشكيل الكلمات الصعبة..."></textarea>
+    <!-- ===================================================== -->
+    <!-- PAGE 3: LIVE 3D INTERACTIVE QUIZ (الاختبار التفاعلي)   -->
+    <!-- ===================================================== -->
+    <section class="page-view" id="page-quiz">
+      <!-- شاشة بدء الاختبار -->
+      <div class="card" id="quizStartCard">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🎮</span>الاختبار التفاعلي الفوري</h2>
+          <span class="badge badge-primary" id="quizMetaBadge">جاهز</span>
+        </div>
+
+        <div id="quizNoExamMsg" class="status info" style="display:block;">
+          ولّد نموذجاً امتحانياً من «المصنع» أو افتحه من «بنك النماذج» لتجربته هنا فوراً.
+        </div>
+
+        <div id="quizStartForm" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="summary-banner" id="quizIntroSummary"></div>
+
+          <div>
+            <label for="studentNameInput">اسم الطالب / المتدرّب</label>
+            <input type="text" id="studentNameInput" placeholder="اكتب اسمك الكامل..." />
+          </div>
+
+          <div>
+            <label for="studentClassInput">الصف / الشعبة (اختياري)</label>
+            <input type="text" id="studentClassInput" placeholder="مثال: الخامس — الشعبة أ" />
+          </div>
+
+          <div id="quizModeBox">
+            <label>نمط التفاعل:</label>
+            <div class="chip-group" id="quizModeChips">
+              <button type="button" class="chip selected" data-qmode="instant">تصحيح فوري بعد كل سؤال</button>
+              <button type="button" class="chip" data-qmode="exam">وضع الامتحان (النتيجة في النهاية)</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="startQuizBtn">▶️ ابدأ الاختبار الآن</button>
+        </div>
       </div>
 
-      <button class="btn btn-primary" id="generateBtn">توليد النموذج الامتحاني الآن</button>
-      <div id="genStatus" class="status"></div>
-    </div>
+      <!-- شاشة السؤال النشط -->
+      <div class="card hidden" id="quizActiveCard">
+        <div class="row-flex" style="justify-content:space-between;">
+          <span class="badge badge-primary" id="quizStepLabel">السؤال 1 من 5</span>
+          <span class="badge" id="quizTimerLabel">⏱️ 00:00</span>
+          <span class="badge badge-green" id="quizScoreLiveLabel">0 درجة</span>
+        </div>
 
-    <!-- 4. نتيجة الامتحان -->
-    <div class="card hidden" id="resultCard">
-      <h2 class="card-title" id="resultTitle">النموذج المولّد</h2>
-      <button class="btn btn-secondary" id="toggleAnswersBtn">إخفاء / إظهار الإجابات النموذجية</button>
-      <div id="questionsContainer" class="file-list"></div>
-    </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="badge-row" id="quizQBadges"></div>
+        <div class="q-text" id="quizQText" style="font-size:1.05rem;"></div>
+
+        <div id="quizOptionsArea" class="file-list"></div>
+
+        <div id="quizTextAnswerArea" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <textarea id="quizTextAnswerInput" placeholder="اكتب إجابتك هنا..."></textarea>
+          <button class="btn btn-primary" id="submitTextAnswerBtn">تأكيد الإجابة</button>
+        </div>
+
+        <div id="quizInstantFeedback" class="status"></div>
+
+        <div class="row-2">
+          <button class="btn btn-secondary" id="quizPrevBtn">السابق</button>
+          <button class="btn btn-primary" id="quizNextBtn">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+
+      <!-- شاشة النتيجة والرسالة التشجيعية -->
+      <div class="card hidden" id="quizResultCard">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🏆</span>النتيجة النهائية</h2>
+          <span class="badge badge-green" id="quizFinalTimeBadge">⏱️ 00:00</span>
+        </div>
+
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <div class="score-pct" id="scorePctText">0%</div>
+            <div class="score-sub" id="scoreFractionText">0 / 0</div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <h3 id="resultRankTitle" style="margin:4px 0; color:var(--primary-dark);">أداء متميز!</h3>
+          <p id="resultEncourageMsg" style="margin:4px 0 8px 0; font-size:0.92rem; color:var(--text); font-weight:600;"></p>
+          <div class="hint" id="resultVerifyCode"></div>
+        </div>
+
+        <div id="autoSubmitStatus" class="status"></div>
+
+        <button class="btn btn-success" id="sendScoreWhatsappBtn">📲 إرسال نتيجتي للمعلم عبر واتساب</button>
+        <div class="row-2">
+          <button class="btn btn-secondary" id="retryQuizBtn">🔄 إعادة المحاولة</button>
+          <button class="btn btn-primary" id="toggleReviewMistakesBtn">📋 مراجعة الإجابات</button>
+        </div>
+
+        <div id="quizReviewList" class="file-list hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 4: ALL-FORMAT EXPORTS & STUDENT LINK (التصدير)   -->
+    <!-- ===================================================== -->
+    <section class="page-view" id="page-export">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">📤</span>التصدير بكل الصيغ + رابط الطلاب</h2>
+        </div>
+
+        <div id="exportNoExamMsg" class="status info" style="display:block;">
+          ولّد نموذجاً أولاً أو افتح نموذجاً من «بنك النماذج» لتصديره بجميع الصيغ.
+        </div>
+
+        <div id="exportHub" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="exportStatus" class="status"></div>
+
+          <!-- 1. PDF A4 -->
+          <div class="export-card">
+            <div class="export-title">📄 ملفات PDF جاهزة للطباعة (مقاس A4 عربي 100% أوفلاين)</div>
+            <div class="hint">تصميم رسمي بخط عربي سليم تماماً بلا تقطّع حروف، يشمل الترويسة وإطار الصفحة وترقيمها.</div>
+            <div class="row-2">
+              <button class="btn btn-primary" id="exportStudentPdfBtn">PDF نسخة الطالب</button>
+              <button class="btn btn-secondary" id="exportTeacherPdfBtn">PDF سلم التصحيح</button>
+            </div>
+          </div>
+
+          <!-- 2. High-Res PNG Images -->
+          <div class="export-card">
+            <div class="export-title">🖼️ صور عالية الدقة (PNG — للمجموعات والطباعة السريعة)</div>
+            <div class="hint">يحوّل كل صفحة A4 إلى صورة واضحة جاهزة للمشاركة مباشرة على واتساب وتلغرام.</div>
+            <div class="row-2">
+              <button class="btn btn-primary" id="exportStudentPngBtn">صور نسخة الطالب</button>
+              <button class="btn btn-secondary" id="exportTeacherPngBtn">صور سلم التصحيح</button>
+            </div>
+            <div id="pngPreviewGallery" class="preview-gallery"></div>
+          </div>
+
+          <!-- 3. Word & Printable HTML -->
+          <div class="export-card">
+            <div class="export-title">📝 ملف وورد Word قابل للتعديل</div>
+            <div class="hint">يفتح في Microsoft Word وWPS للتعديل اليدوي أو الطباعة المكتبية.</div>
+            <button class="btn btn-secondary" id="exportWordBtn">تصدير ملف Word (.doc)</button>
+          </div>
+
+          <!-- 4. Student Interactive Link & Standalone File -->
+          <div class="export-card" style="border-color: var(--accent-border); background: linear-gradient(180deg, #fffdf7, var(--accent));">
+            <div class="export-title">🌐 إرسال الاختبار للطلاب واستقبال علاماتهم</div>
+            <div class="hint">
+              <strong>الطريقة 1 (فورية 100% بلا إعدادات):</strong> أرسل ملف الاختبار التفاعلي (.html) لمجموعة الطلاب؛ يفتحه الطالب في متصفحه، يحل الأسئلة، يعرف علامته، ويضغط زراً واحداً ليرسل نتيجته لك على واتساب (وتُحفظ تلقائياً في Google Sheets إن ربطته).
+            </div>
+            <button class="btn btn-success" id="exportInteractiveHtmlBtn">📲 تصدير ملف الاختبار التفاعلي للطلاب (.html)</button>
+
+            <div class="hint" style="margin-top:6px;">
+              <strong>الطريقة 2 (رابط ويب مباشر عبر GitHub Pages):</strong> إذا أدخلت رابط صفحتك في «الإعدادات»، أنشئ رابطاً مباشراً يفتحه الطالب في متصفحه فوراً.
+            </div>
+            <div class="row-2">
+              <button class="btn btn-primary" id="buildStudentLinkBtn">🔗 توليد رابط للطلاب</button>
+              <button class="btn btn-secondary" id="shareStudentLinkWaBtn">📤 إرسال الرابط واتساب</button>
+            </div>
+            <input type="text" id="generatedStudentLink" class="hidden" readonly style="direction:ltr; font-size:0.78rem;" />
+            <div class="row-2 hidden" id="linkActionRow">
+              <button class="btn btn-secondary btn-sm" style="width:100%;" id="copyStudentLinkBtn">📋 نسخ الرابط</button>
+              <button class="btn btn-secondary btn-sm" style="width:100%;" id="previewStudentModeBtn">👁️ معاينة كطالب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 5: SETTINGS, IDENTITY, THEMES & GRADEBOOK        -->
+    <!-- ===================================================== -->
+    <section class="page-view" id="page-settings">
+      <!-- 1. الاتصال بالذكاء الاصطناعي -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🔑</span>1. مفتاح Gemini API والنموذج</h2>
+        </div>
+
+        <div>
+          <label for="apiKey">مفتاح Gemini API (محفوظ على جهازك فقط)</label>
+          <div class="row-flex">
+            <input type="password" id="apiKey" placeholder="الصق المفتاح الذي يبدأ بـ AIza..." style="flex:1;" />
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleKeyVisBtn">👁️</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="modelSelect">نموذج الذكاء الاصطناعي (الفئة المجانية)</label>
+          <select id="modelSelect">
+            <option value="gemini-3.8-flash">gemini-3.8-flash (الأكثر استقراراً — موصى به)</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen (الأحدث — مجاني)</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (سريع وخفيف — مجاني)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <button class="btn btn-primary" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
+          <button class="btn btn-secondary" id="testApiBtn">📡 اختبار الاتصال</button>
+        </div>
+        <div id="settingsStatus" class="status"></div>
+      </div>
+
+      <!-- 2. هوية المعلم وترويسة الورقة واستقبال العلامات -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🏫</span>2. هوية الورقة واستقبال علامات الطلاب</h2>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="cfgSchool">اسم المدرسة / المعهد</label>
+            <input type="text" id="cfgSchool" placeholder="مثال: مدرسة النور الابتدائية" />
+          </div>
+          <div>
+            <label for="cfgTeacher">اسم المعلم</label>
+            <input type="text" id="cfgTeacher" placeholder="مثال: أ. جمال خالد قطريب" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="cfgSubject">المادة الافتراضية</label>
+            <input type="text" id="cfgSubject" placeholder="مثال: العلوم / الرياضيات" />
+          </div>
+          <div>
+            <label for="cfgDuration">الزمن (بالدقائق)</label>
+            <input type="number" id="cfgDuration" value="30" min="5" max="180" />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfgWhatsapp">رقم واتساب المعلم لاستقبال علامات الطلاب (مع رمز الدولة بدون +)</label>
+          <input type="tel" id="cfgWhatsapp" placeholder="مثال: 9639XXXXXXXX" style="direction:ltr; text-align:right;" />
+          <div class="hint">عندما ينهي الطالب الاختبار يضغط زراً واحداً فترسل علامته واسمه مباشرة لواتسابك.</div>
+        </div>
+
+        <div>
+          <label for="cfgPagesUrl">رابط GitHub Pages الخاص بالتطبيق (لتوليد روابط الطلاب)</label>
+          <input type="url" id="cfgPagesUrl" placeholder="https://username.github.io/exams-maker-app/" style="direction:ltr; text-align:left;" />
+          <div class="hint">اختياري: فعّل GitHub Pages من إعدادات المستودع (Settings > Pages) والصق الرابط هنا.</div>
+        </div>
+
+        <div>
+          <label for="cfgWebhookUrl">رابط سجل العلامات التلقائي — Google Sheets Webhook (اختياري)</label>
+          <input type="url" id="cfgWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" style="direction:ltr; text-align:left;" />
+          <div class="hint">إذا أردت أن تتجمع علامات كل الطلاب تلقائياً في جدول Google Sheets مجاني دون تدخل منك، انسخ الكود أدناه في Google Apps Script والصق رابط النشر هنا.</div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" id="toggleScriptGuideBtn">📜 إظهار / نسخ كود Google Sheets المجاني</button>
+        <div id="scriptGuideBox" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="code-box" id="appsScriptCode">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["التاريخ", "اسم الطالب", "الصف/الشعبة", "الامتحان", "العلامة", "العظمى", "النسبة %", "المدة", "رمز التحقق"]);
+  }
+  sheet.appendRow([new Date(), d.studentName, d.studentClass, d.examTitle, d.score, d.totalMarks, d.percent, d.duration, d.verifyCode]);
+  return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
+}</div>
+          <button class="btn btn-secondary btn-sm" id="copyAppsScriptBtn">📋 نسخ كود Google Apps Script</button>
+        </div>
+
+        <button class="btn btn-primary" id="saveIdentityBtn">💾 حفظ الهوية وروابط الاستقبال</button>
+        <div id="identityStatus" class="status"></div>
+      </div>
+
+      <!-- 3. الثيمات ثلاثية الأبعاد -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🎨</span>3. ثيمات التصميم ثلاثية الأبعاد</h2>
+        </div>
+
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="theme-btn active" data-theme-pick="amber">
+            <span class="swatch" style="background:linear-gradient(135deg,#ea8c1b,#8a3a04);"></span>العنبر الملكي 3D
+          </button>
+          <button type="button" class="theme-btn" data-theme-pick="emerald">
+            <span class="swatch" style="background:linear-gradient(135deg,#14b8a6,#0f766e);"></span>الزمرد الأكاديمي
+          </button>
+          <button type="button" class="theme-btn" data-theme-pick="sapphire">
+            <span class="swatch" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"></span>الياقوت الزجاجي
+          </button>
+          <button type="button" class="theme-btn" data-theme-pick="coral">
+            <span class="swatch" style="background:linear-gradient(135deg,#ef6c57,#be3a2b);"></span>المرجان الدافئ
+          </button>
+          <button type="button" class="theme-btn" data-theme-pick="slate">
+            <span class="swatch" style="background:linear-gradient(135deg,#6366f1,#312e81);"></span>الأردواز الفاخر
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. النسخ الاحتياطي -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="icon-3d">🗄️</span>4. النسخ الاحتياطي لبنك النماذج</h2>
+        </div>
+        <div class="row-2">
+          <button class="btn btn-secondary" id="backupBankBtn">⬇️ تصدير نسخة احتياطية</button>
+          <label class="btn btn-secondary" for="restoreBankInput" style="margin:0;">
+            ⬆️ استعادة نسخة
+            <input type="file" id="restoreBankInput" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <div id="backupStatus" class="status"></div>
+      </div>
+    </section>
   </div>
 
+  <!-- Fixed 3D Bottom Navigation Bar -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-page="factory">
+        <span class="nav-ic">🏭</span><span>المصنع</span>
+      </button>
+      <button type="button" class="nav-item" data-page="editor">
+        <span class="nav-ic">✏️</span><span>المحرر</span>
+      </button>
+      <button type="button" class="nav-item" data-page="quiz">
+        <span class="nav-ic">🎮</span><span>الاختبار</span>
+      </button>
+      <button type="button" class="nav-item" data-page="export">
+        <span class="nav-ic">📤</span><span>التصدير</span>
+      </button>
+      <button type="button" class="nav-item" data-page="settings">
+        <span class="nav-ic">⚙️</span><span>الإعدادات</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-    const uploadedFiles = [];
-    let showAnswers = true;
+    /* ============================================================
+       STATE & PERSISTENCE
+    ============================================================ */
+    const PAGES = ["factory", "editor", "quiz", "export", "settings"];
+    let currentPageIndex = 0;
+    let isStudentOnlyMode = false;
+    let studentLinkConfig = null; // { whatsapp, webhookUrl, school, teacher, duration }
 
-    const apiKeyInput = document.getElementById("apiKey");
-    const modelSelect = document.getElementById("modelSelect");
-    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
-    const settingsStatus = document.getElementById("settingsStatus");
+    const uploadedFiles = []; // { name, mimeType, base64, sizeBytes }
+    let currentExam = null;   // { id, examTitle, stage, createdAt, questions: [...] }
+    let examBank = [];
+    let editingIndex = -1;
 
-    const fileInput = document.getElementById("fileInput");
-    const fileListEl = document.getElementById("fileList");
+    const counts = { mcq: 3, tf: 2, fill: 0, essay: 0 };
 
-    const mcqCountEl = document.getElementById("mcqCount");
-    const mcqMarkEl = document.getElementById("mcqMark");
-    const tfCountEl = document.getElementById("tfCount");
-    const tfMarkEl = document.getElementById("tfMark");
-    const essayCountEl = document.getElementById("essayCount");
-    const essayMarkEl = document.getElementById("essayMark");
-    const totalsBox = document.getElementById("totalsBox");
+    const BLUEPRINTS = {
+      quick: { mcq: 3, mcqM: 2, tf: 2, tfM: 2, fill: 0, fillM: 2, essay: 0, essayM: 4 },
+      short: { mcq: 5, mcqM: 2, tf: 3, tfM: 2, fill: 2, fillM: 2, essay: 0, essayM: 4 },
+      mid:   { mcq: 8, mcqM: 2, tf: 4, tfM: 2, fill: 2, fillM: 4, essay: 1, essayM: 8 },
+      final: { mcq: 10, mcqM: 4, tf: 4, tfM: 3, fill: 3, fillM: 6, essay: 3, essayM: 10 }
+    };
 
-    const generateBtn = document.getElementById("generateBtn");
-    const genStatus = document.getElementById("genStatus");
-    const resultCard = document.getElementById("resultCard");
-    const resultTitle = document.getElementById("resultTitle");
-    const questionsContainer = document.getElementById("questionsContainer");
-    const toggleAnswersBtn = document.getElementById("toggleAnswersBtn");
+    // Quiz player state
+    let quizState = {
+      mode: "instant", // instant | exam
+      idx: 0,
+      answers: {},     // { qIndex: { userAnswer, isCorrect, marksEarned, locked } }
+      startedAt: 0,
+      timerId: null,
+      studentName: "",
+      studentClass: "",
+      verifyCode: ""
+    };
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedKey = localStorage.getItem("exam_gemini_api_key");
-      const savedModel = localStorage.getItem("exam_gemini_model");
-      const savedExam = localStorage.getItem("exam_last_result");
-
-      if (savedKey) apiKeyInput.value = savedKey;
-      if (savedModel && Array.from(modelSelect.options).some(o => o.value === savedModel)) {
-        modelSelect.value = savedModel;
-      }
-      if (savedExam) {
-        try {
-          renderExam(JSON.parse(savedExam));
-        } catch (_) {}
-      }
-      updateTotals();
-    });
-
-    function showStatus(el, msg, type) {
-      el.textContent = msg;
-      el.className = "status " + type;
-    }
+    /* ============================================================
+       HELPERS
+    ============================================================ */
+    function $(id) { return document.getElementById(id); }
 
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -474,32 +1498,389 @@
         .replace(/'/g, "&#039;");
     }
 
-    saveSettingsBtn.addEventListener("click", () => {
-      const key = apiKeyInput.value.trim();
+    function showStatus(el, msg, type) {
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "status " + type;
+    }
+
+    function hideStatus(el) {
+      if (!el) return;
+      el.className = "status";
+      el.textContent = "";
+    }
+
+    function typeLabel(t) {
+      if (t === "mcq") return "اختيار من متعدد";
+      if (t === "tf") return "صح وخطأ";
+      if (t === "fill") return "أكمل الفراغ";
+      return "مقالي / قصير";
+    }
+
+    function normalizeArabic(s) {
+      return String(s || "")
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function getIdentity() {
+      return {
+        school: localStorage.getItem("cfg_school") || "",
+        teacher: localStorage.getItem("cfg_teacher") || "",
+        subject: localStorage.getItem("cfg_subject") || "",
+        duration: Number(localStorage.getItem("cfg_duration")) || 30,
+        whatsapp: (localStorage.getItem("cfg_whatsapp") || "").replace(/[^\d]/g, ""),
+        pagesUrl: (localStorage.getItem("cfg_pages_url") || "").trim(),
+        webhookUrl: (localStorage.getItem("cfg_webhook_url") || "").trim()
+      };
+    }
+
+    function computeExamStats(exam) {
+      const qs = (exam && Array.isArray(exam.questions)) ? exam.questions : [];
+      const totalMarks = qs.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      return { count: qs.length, totalMarks };
+    }
+
+    function formatTimeMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    /* ============================================================
+       UTF-8 SAFE BASE64URL + OPTIONAL GZIP FOR STUDENT LINKS
+    ============================================================ */
+    function bytesToBase64Url(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function base64UrlToBytes(b64url) {
+      let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function encodePayloadForUrl(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const rawBytes = new TextEncoder().encode(jsonStr);
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const cs = new CompressionStream("gzip");
+          const writer = cs.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          return "z." + bytesToBase64Url(new Uint8Array(buf));
+        } catch (_) {}
+      }
+      return "p." + bytesToBase64Url(rawBytes);
+    }
+
+    async function decodePayloadFromUrl(token) {
+      if (!token) return null;
+      const isGzip = token.startsWith("z.");
+      const body = (token.startsWith("z.") || token.startsWith("p.")) ? token.slice(2) : token;
+      const bytes = base64UrlToBytes(body);
+      if (isGzip && typeof DecompressionStream !== "undefined") {
+        const ds = new DecompressionStream("gzip");
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const buf = await new Response(ds.readable).arrayBuffer();
+        return JSON.parse(new TextDecoder().decode(buf));
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    /* ============================================================
+       UNIVERSAL SAVE / SHARE (CAPACITOR ANDROID + WEB BROWSER)
+    ============================================================ */
+    function uint8ToBase64(bytes) {
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function stringToBase64Utf8(str) {
+      return uint8ToBase64(new TextEncoder().encode(str));
+    }
+
+    async function saveOrShareFile(filename, base64Data, mimeType, shareTitle) {
+      const cap = window.Capacitor;
+      const isNative = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+      const fsPlugin = cap && cap.Plugins && cap.Plugins.Filesystem;
+      const sharePlugin = cap && cap.Plugins && cap.Plugins.Share;
+
+      if (isNative && fsPlugin && sharePlugin) {
+        const safePath = "share/" + filename.replace(/[^\w\u0600-\u06FF.\-_]/g, "_");
+        const res = await fsPlugin.writeFile({
+          path: safePath,
+          data: base64Data,
+          directory: "CACHE",
+          recursive: true
+        });
+        await sharePlugin.share({
+          title: shareTitle || filename,
+          dialogTitle: shareTitle || "حفظ أو مشاركة الملف",
+          files: [res.uri]
+        });
+        return "native";
+      }
+
+      // Web browser fallback: direct download
+      const bin = atob(base64Data);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const blob = new Blob([arr], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1000);
+      return "web";
+    }
+
+    /* ============================================================
+       NAVIGATION + TOUCH SWIPE
+    ============================================================ */
+    function navigateTo(pageName) {
+      const idx = PAGES.indexOf(pageName);
+      if (idx === -1) return;
+      currentPageIndex = idx;
+
+      PAGES.forEach(p => {
+        const sec = $("page-" + p);
+        if (sec) sec.classList.toggle("active", p === pageName);
+      });
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (pageName === "editor") renderEditor();
+      if (pageName === "quiz") refreshQuizStartScreen();
+      if (pageName === "export") refreshExportScreen();
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+    });
+
+    // Swipe navigation (RTL natural: swipe left = next tab? We support intuitive swipe)
+    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (isStudentOnlyMode || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (isStudentOnlyMode || !e.changedTouches.length) return;
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (["input", "textarea", "select", "button"].includes(tag)) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dy) < 55) {
+        if (dx > 0 && currentPageIndex < PAGES.length - 1) {
+          navigateTo(PAGES[currentPageIndex + 1]);
+        } else if (dx < 0 && currentPageIndex > 0) {
+          navigateTo(PAGES[currentPageIndex - 1]);
+        }
+      }
+    }, { passive: true });
+
+    /* ============================================================
+       THEMES & SETTINGS INITIALIZATION
+    ============================================================ */
+    function applyTheme(themeName) {
+      const valid = ["amber", "emerald", "sapphire", "coral", "slate"];
+      const t = valid.includes(themeName) ? themeName : "amber";
+      document.body.setAttribute("data-theme", t);
+      localStorage.setItem("exam_ui_theme", t);
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themePick === t);
+      });
+    }
+
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themePick));
+    });
+
+    function loadSettingsIntoUI() {
+      const savedKey = localStorage.getItem("exam_gemini_api_key") || "";
+      const savedModel = localStorage.getItem("exam_gemini_model") || "gemini-3.8-flash";
+      $("apiKey").value = savedKey;
+      if (Array.from($("modelSelect").options).some(o => o.value === savedModel)) {
+        $("modelSelect").value = savedModel;
+      }
+
+      const id = getIdentity();
+      $("cfgSchool").value = id.school;
+      $("cfgTeacher").value = id.teacher;
+      $("cfgSubject").value = id.subject;
+      $("cfgDuration").value = id.duration;
+      $("cfgWhatsapp").value = id.whatsapp;
+      $("cfgPagesUrl").value = id.pagesUrl;
+      $("cfgWebhookUrl").value = id.webhookUrl;
+
+      applyTheme(localStorage.getItem("exam_ui_theme") || "amber");
+    }
+
+    $("toggleKeyVisBtn").addEventListener("click", () => {
+      const inp = $("apiKey");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    $("saveSettingsBtn").addEventListener("click", () => {
+      const key = $("apiKey").value.trim();
       if (!key) {
-        showStatus(settingsStatus, "يرجى لصق مفتاح API أولاً.", "error");
+        showStatus($("settingsStatus"), "يرجى لصق مفتاح Gemini API أولاً.", "error");
         return;
       }
       localStorage.setItem("exam_gemini_api_key", key);
-      localStorage.setItem("exam_gemini_model", modelSelect.value);
-      showStatus(settingsStatus, "تم حفظ المفتاح والنموذج محلياً بنجاح.", "success");
+      localStorage.setItem("exam_gemini_model", $("modelSelect").value);
+      showStatus($("settingsStatus"), "تم حفظ المفتاح والنموذج محلياً بنجاح.", "success");
     });
 
-    function updateTotals() {
-      const mc = Number(mcqCountEl.value) || 0;
-      const mm = Number(mcqMarkEl.value) || 0;
-      const tc = Number(tfCountEl.value) || 0;
-      const tm = Number(tfMarkEl.value) || 0;
-      const ec = Number(essayCountEl.value) || 0;
-      const em = Number(essayMarkEl.value) || 0;
+    $("testApiBtn").addEventListener("click", async () => {
+      const key = $("apiKey").value.trim();
+      const model = $("modelSelect").value;
+      if (!key) {
+        showStatus($("settingsStatus"), "أدخل المفتاح أولاً قبل الاختبار.", "error");
+        return;
+      }
+      showStatus($("settingsStatus"), "جارٍ اختبار الاتصال بـ Gemini API...", "info");
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: "أجب بكلمة واحدة فقط: متصل" }] }],
+            generationConfig: { maxOutputTokens: 32 }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        localStorage.setItem("exam_gemini_api_key", key);
+        localStorage.setItem("exam_gemini_model", model);
+        showStatus($("settingsStatus"), `الاتصال ناجح 100% مع النموذج ${model} وتم حفظ الإعدادات.`, "success");
+      } catch (e) {
+        showStatus($("settingsStatus"), "فشل الاتصال: " + e.message, "error");
+      }
+    });
 
-      const totalQ = mc + tc + ec;
-      const totalMarks = (mc * mm) + (tc * tm) + (ec * em);
-      totalsBox.textContent = `الإجمالي: ${totalQ} أسئلة | المجموع الكلي: ${totalMarks} درجة`;
+    $("saveIdentityBtn").addEventListener("click", () => {
+      localStorage.setItem("cfg_school", $("cfgSchool").value.trim());
+      localStorage.setItem("cfg_teacher", $("cfgTeacher").value.trim());
+      localStorage.setItem("cfg_subject", $("cfgSubject").value.trim());
+      localStorage.setItem("cfg_duration", String(Number($("cfgDuration").value) || 30));
+      localStorage.setItem("cfg_whatsapp", $("cfgWhatsapp").value.trim().replace(/[^\d]/g, ""));
+      localStorage.setItem("cfg_pages_url", $("cfgPagesUrl").value.trim());
+      localStorage.setItem("cfg_webhook_url", $("cfgWebhookUrl").value.trim());
+      showStatus($("identityStatus"), "تم حفظ هوية الورقة وروابط الاستقبال بنجاح.", "success");
+    });
+
+    $("toggleScriptGuideBtn").addEventListener("click", () => {
+      $("scriptGuideBox").classList.toggle("hidden");
+    });
+
+    $("copyAppsScriptBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("appsScriptCode").textContent);
+        showStatus($("identityStatus"), "تم نسخ كود Google Apps Script بنجاح.", "success");
+      } catch (_) {
+        showStatus($("identityStatus"), "حدد الكود وانسخه يدوياً.", "info");
+      }
+    });
+
+    /* ============================================================
+       PAGE 1: FACTORY CONTROLS (BLUEPRINTS, CHIPS, STEPPERS, FILES)
+    ============================================================ */
+    function updateTotalsUI() {
+      $("mcqCountVal").textContent = counts.mcq;
+      $("tfCountVal").textContent = counts.tf;
+      $("fillCountVal").textContent = counts.fill;
+      $("essayCountVal").textContent = counts.essay;
+
+      const totalQ = counts.mcq + counts.tf + counts.fill + counts.essay;
+      const totalM =
+        counts.mcq * (Number($("mcqMark").value) || 0) +
+        counts.tf * (Number($("tfMark").value) || 0) +
+        counts.fill * (Number($("fillMark").value) || 0) +
+        counts.essay * (Number($("essayMark").value) || 0);
+
+      $("totalsBox").textContent = `الإجمالي: ${totalQ} أسئلة | المجموع الكلي: ${totalM} درجة`;
     }
 
-    [mcqCountEl, mcqMarkEl, tfCountEl, tfMarkEl, essayCountEl, essayMarkEl]
-      .forEach(el => el.addEventListener("input", updateTotals));
+    document.querySelectorAll(".blueprint-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".blueprint-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        const bp = BLUEPRINTS[card.dataset.bp];
+        if (!bp) return;
+        counts.mcq = bp.mcq;
+        counts.tf = bp.tf;
+        counts.fill = bp.fill;
+        counts.essay = bp.essay;
+        $("mcqMark").value = bp.mcqM;
+        $("tfMark").value = bp.tfM;
+        $("fillMark").value = bp.fillM;
+        $("essayMark").value = bp.essayM;
+        updateTotalsUI();
+      });
+    });
+
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.step;
+        const dir = Number(btn.dataset.dir);
+        counts[key] = Math.max(0, Math.min(40, (counts[key] || 0) + dir));
+        updateTotalsUI();
+      });
+    });
+
+    ["mcqMark", "tfMark", "fillMark", "essayMark"].forEach(id => {
+      $(id).addEventListener("input", updateTotalsUI);
+    });
+
+    // Single-select chip groups (stage, diff)
+    function setupSingleChips(containerId) {
+      const box = $(containerId);
+      box.querySelectorAll(".chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          box.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+          ch.classList.add("selected");
+        });
+      });
+    }
+    setupSingleChips("stageChips");
+    setupSingleChips("diffChips");
+    setupSingleChips("quizModeChips");
+
+    // Multi-select prompt chips
+    $("promptChips").querySelectorAll(".chip").forEach(ch => {
+      ch.addEventListener("click", () => ch.classList.toggle("selected"));
+    });
 
     function compressImage(file, maxWidth = 1400, quality = 0.78) {
       return new Promise((resolve, reject) => {
@@ -509,8 +1890,7 @@
           const img = new Image();
           img.onerror = () => reject(new Error("ملف الصورة غير صالح"));
           img.onload = () => {
-            let width = img.width;
-            let height = img.height;
+            let width = img.width, height = img.height;
             if (width > maxWidth) {
               height = Math.round((height * maxWidth) / width);
               width = maxWidth;
@@ -518,12 +1898,10 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL("image/jpeg", quality);
             const base64 = dataUrl.split(",")[1];
-            const sizeBytes = Math.round((base64.length * 3) / 4);
-            resolve({ mimeType: "image/jpeg", base64, sizeBytes });
+            resolve({ mimeType: "image/jpeg", base64, sizeBytes: Math.round((base64.length * 3) / 4) });
           };
           img.src = e.target.result;
         };
@@ -543,11 +1921,10 @@
       });
     }
 
-    fileInput.addEventListener("change", async (e) => {
+    $("fileInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-
-      showStatus(genStatus, "جارٍ تجهيز الملفات وضغط الصور...", "info");
+      showStatus($("genStatus"), "جارٍ تجهيز وضغط الملفات...", "info");
       for (const file of files) {
         try {
           let processed;
@@ -565,199 +1942,1441 @@
             sizeBytes: processed.sizeBytes
           });
         } catch (err) {
-          showStatus(genStatus, `فشل تجهيز الملف ${file.name}: ${err.message}`, "error");
+          showStatus($("genStatus"), `فشل تجهيز ${file.name}: ${err.message}`, "error");
         }
       }
-      fileInput.value = "";
+      $("fileInput").value = "";
       renderFileList();
-      showStatus(genStatus, "تم تجهيز الملفات بنجاح.", "success");
+      showStatus($("genStatus"), `تم تجهيز ${uploadedFiles.length} ملف(ات) بنجاح.`, "success");
+    });
+
+    $("clearFilesBtn").addEventListener("click", () => {
+      uploadedFiles.length = 0;
+      renderFileList();
+      hideStatus($("genStatus"));
     });
 
     function renderFileList() {
-      fileListEl.innerHTML = "";
+      const list = $("fileList");
+      list.innerHTML = "";
       uploadedFiles.forEach((f, idx) => {
-        const kb = (f.sizeBytes / 1024).toFixed(0);
+        const kb = Math.round(f.sizeBytes / 1024);
         const div = document.createElement("div");
         div.className = "file-item";
         div.innerHTML = `
-          <div class="file-meta">${escapeHtml(f.name)} (${kb} ك.ب)</div>
-          <button class="btn-danger-sm" data-idx="${idx}">حذف</button>
+          <div class="file-meta">${f.mimeType === "application/pdf" ? "📕" : "🖼️"} ${escapeHtml(f.name)} (${kb} ك.ب)</div>
+          <button type="button" class="btn btn-danger btn-sm">حذف</button>
         `;
         div.querySelector("button").addEventListener("click", () => {
           uploadedFiles.splice(idx, 1);
           renderFileList();
         });
-        fileListEl.appendChild(div);
+        list.appendChild(div);
       });
     }
 
-    const examSchema = {
-      type: "OBJECT",
-      properties: {
-        examTitle: { type: "STRING" },
-        questions: {
-          type: "ARRAY",
-          items: {
-            type: "OBJECT",
-            properties: {
-              type: { type: "STRING", enum: ["mcq", "tf", "essay"] },
-              difficulty: { type: "STRING", enum: ["سهل", "متوسط", "صعب"] },
-              marks: { type: "NUMBER" },
-              questionText: { type: "STRING" },
-              options: { type: "ARRAY", items: { type: "STRING" } },
-              correctAnswer: { type: "STRING" },
-              sourceNote: { type: "STRING" }
-            },
-            required: ["type", "difficulty", "marks", "questionText", "options", "correctAnswer", "sourceNote"]
+    /* ============================================================
+       GEMINI API ENGINE (ROBUST JSON + TRUNCATION RECOVERY)
+    ============================================================ */
+    function parseModelJson(rawText) {
+      let cleaned = String(rawText || "").trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+
+      try { return JSON.parse(cleaned); } catch (_) {}
+
+      const firstBrace = cleaned.indexOf("{");
+      const lastBrace = cleaned.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        const sliced = cleaned.slice(firstBrace, lastBrace + 1);
+        try { return JSON.parse(sliced); } catch (_) {}
+        const sanitized = sliced.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, " ");
+        try { return JSON.parse(sanitized); } catch (_) {}
+      }
+
+      // Attempt partial array recovery if output was truncated near end
+      if (firstBrace !== -1) {
+        const partial = cleaned.slice(firstBrace).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, " ");
+        const lastObjEnd = partial.lastIndexOf("}");
+        if (lastObjEnd > 20) {
+          const candidate = partial.slice(0, lastObjEnd + 1) + "]}";
+          try {
+            const rec = JSON.parse(candidate);
+            if (rec && Array.isArray(rec.questions) && rec.questions.length > 0) return rec;
+          } catch (_) {}
+        }
+      }
+
+      throw new Error("تعذر تحليل JSON من رد النموذج.");
+    }
+
+    async function callGemini(apiKey, model, parts, useThinkingLow) {
+      const generationConfig = {
+        maxOutputTokens: 16384,
+        responseMimeType: "application/json"
+      };
+      if (useThinkingLow) {
+        generationConfig.thinkingConfig = { thinkingLevel: "LOW" };
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts }],
+          generationConfig
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+        err.httpStatus = res.status;
+        throw err;
+      }
+
+      const cand = data?.candidates?.[0];
+      const finishReason = cand?.finishReason || "UNKNOWN";
+      const partsArr = cand?.content?.parts || [];
+      const rawText = partsArr
+        .filter(p => !p.thought && typeof p.text === "string")
+        .map(p => p.text)
+        .join("\n")
+        .trim();
+
+      if (!rawText) throw new Error(`رد فارغ (سبب التوقف: ${finishReason})`);
+      return { parsed: parseModelJson(rawText), finishReason };
+    }
+
+    async function runGeminiWithFallback(parts, statusEl) {
+      const apiKey = (localStorage.getItem("exam_gemini_api_key") || $("apiKey").value || "").trim();
+      if (!apiKey) {
+        throw new Error("يرجى إدخال مفتاح Gemini API وحفظه في تبويب «الإعدادات» أولاً.");
+      }
+      const primary = localStorage.getItem("exam_gemini_model") || $("modelSelect").value || "gemini-3.8-flash";
+      const fallback = primary === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash";
+
+      const plan = [
+        { model: primary, thinkingLow: true },
+        { model: primary, thinkingLow: false },
+        { model: fallback, thinkingLow: false }
+      ];
+
+      let lastErr = null;
+      for (let i = 0; i < plan.length; i++) {
+        const step = plan[i];
+        try {
+          if (i > 0 && statusEl) {
+            showStatus(statusEl, `جارٍ إعادة المحاولة تلقائياً عبر ${step.model}...`, "info");
+          }
+          const out = await callGemini(apiKey, step.model, parts, step.thinkingLow);
+          return { parsed: out.parsed, modelUsed: step.model };
+        } catch (err) {
+          lastErr = err;
+          if (i === 0 && !(err.httpStatus === 400 && /thinking/i.test(err.message))) {
+            // Skip duplicate same-model retry if error wasn't thinkingConfig
+            i = 1;
           }
         }
-      },
-      required: ["examTitle", "questions"]
-    };
-
-    generateBtn.addEventListener("click", async () => {
-      const apiKey = apiKeyInput.value.trim();
-      const model = modelSelect.value;
-      const mcqCount = Number(mcqCountEl.value) || 0;
-      const mcqMark = Number(mcqMarkEl.value) || 1;
-      const tfCount = Number(tfCountEl.value) || 0;
-      const tfMark = Number(tfMarkEl.value) || 1;
-      const essayCount = Number(essayCountEl.value) || 0;
-      const essayMark = Number(essayMarkEl.value) || 1;
-      const totalQ = mcqCount + tfCount + essayCount;
-
-      if (!apiKey) {
-        showStatus(genStatus, "أدخل مفتاح Gemini API في القسم الأول أولاً.", "error");
-        return;
       }
+      throw lastErr || new Error("فشل الاتصال بالنموذج.");
+    }
+
+    $("generateBtn").addEventListener("click", async () => {
+      const totalQ = counts.mcq + counts.tf + counts.fill + counts.essay;
       if (uploadedFiles.length === 0) {
-        showStatus(genStatus, "يرجى رفع صورة واحدة أو ملف PDF واحد على الأقل.", "error");
+        showStatus($("genStatus"), "يرجى رفع صورة واحدة أو ملف PDF واحد على الأقل أولاً.", "error");
         return;
       }
       if (totalQ === 0) {
-        showStatus(genStatus, "يجب أن يكون عدد الأسئلة 1 على الأقل.", "error");
+        showStatus($("genStatus"), "يجب اختيار سؤال واحد على الأقل.", "error");
         return;
       }
-
-      const totalBytes = uploadedFiles.reduce((acc, f) => acc + f.sizeBytes, 0);
+      const totalBytes = uploadedFiles.reduce((a, f) => a + f.sizeBytes, 0);
       if (totalBytes > 15 * 1024 * 1024) {
-        showStatus(genStatus, "حجم الملفات المرفوعة يتجاوز 15 ميغابايت. احذف بعض الملفات أو قسّم الـ PDF.", "error");
+        showStatus($("genStatus"), "إجمالي حجم الملفات يتجاوز 15 ميغابايت. احذف بعض الملفات.", "error");
         return;
       }
 
-      const titleHint = document.getElementById("examTitleInput").value.trim();
-      const difficulty = document.getElementById("difficultySelect").value;
-      const strict = document.getElementById("strictMode").checked;
-      const extraNotes = document.getElementById("extraNotes").value.trim();
+      const stage = $("stageChips").querySelector(".chip.selected")?.dataset.stage || "المرحلة الابتدائية";
+      const diff = $("diffChips").querySelector(".chip.selected")?.dataset.diff || "متدرج";
+      const selectedPrompts = Array.from($("promptChips").querySelectorAll(".chip.selected")).map(c => "- " + c.dataset.prompt).join("\n");
+      const titleHint = $("examTitleInput").value.trim();
+      const extraNotes = $("extraNotes").value.trim();
 
       const promptText = `
-أنت خبير تربوي متخصص في إعداد النماذج الامتحانية العربية الدقيقة.
+أنت خبير تربوي متخصص في إعداد النماذج الامتحانية العربية وفق أعلى المعايير الأكاديمية.
 حلّل الصور أو ملفات PDF المرفقة وأنشئ نموذجاً امتحانياً مطابقاً بدقة للشروط التالية:
-- عنوان الامتحان: ${titleHint || "استنتج عنواناً مناسباً من المادة المرفقة"}
-- العدد المطلوب بالضبط:
-  1) أسئلة اختيار من متعدد (type = "mcq"): عدد ${mcqCount} سؤال، درجة كل سؤال = ${mcqMark}، ويجب وضع 4 خيارات واضحة في مصفوفة options.
-  2) أسئلة صح وخطأ (type = "tf"): عدد ${tfCount} سؤال، درجة كل سؤال = ${tfMark}، ومصفوفة options تكون ["صح", "خطأ"].
-  3) أسئلة مقالية قصيرة (type = "essay"): عدد ${essayCount} سؤال، درجة كل سؤال = ${essayMark}، ومصفوفة options تكون [].
-- مستوى الصعوبة المطلوب: ${difficulty}.
-- قيد المحتوى: ${strict ? "التزم حرفياً بالمعلومات الواردة في الملفات المرفقة فقط، ولا تضف أي معلومة خارجية." : "اعتمد أساساً على الملفات المرفقة."}
-- ملاحظات إضافية من المعلم: ${extraNotes || "لا توجد"}
-- قواعد إلزامية:
-  * اكتب بلغة عربية فصيحة وسليمة تماماً خالية من الأخطاء الإملائية.
-  * تأكد من صحة الإجابة النموذجية رياضياً وعلمياً بنسبة 100%.
-  * في الحقل sourceNote اذكر باختصار الفكرة أو السطر الذي استندت إليه من الملف المرفق.
+- عنوان الامتحان: ${titleHint || "استنتج عنواناً دقيقاً من المادة المرفقة"}
+- المرحلة الدراسية: ${stage}
+- مستوى الصعوبة: ${diff}
+- توزيع الأسئلة المطلوب بدقة:
+  1) اختيار من متعدد (type="mcq"): عدد ${counts.mcq}، درجة كل سؤال ${Number($("mcqMark").value) || 2}، مع 4 خيارات واضحة في options.
+  2) صح وخطأ (type="tf"): عدد ${counts.tf}، درجة كل سؤال ${Number($("tfMark").value) || 1}، وخيارات options هي ["صح", "خطأ"].
+  3) أكمل الفراغ (type="fill"): عدد ${counts.fill}، درجة كل سؤال ${Number($("fillMark").value) || 2}، ضع _____ مكان الفراغ في questionText ومصفوفة options فارغة [] وcorrectAnswer هي الكلمة أو العبارة المفقودة بدقة.
+  4) مقالي قصير (type="essay"): عدد ${counts.essay}، درجة كل سؤال ${Number($("essayMark").value) || 4}، ومصفوفة options فارغة [] وcorrectAnswer هي الإجابة النموذجية المختصرة.
+
+توجيهات المعلم المختارة:
+${selectedPrompts || "- التزم بدقة المادة العلمية."}
+${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
+
+قواعد إخراج JSON الصارمة:
+1) أعد كائن JSON صالحاً فقط بالهيكل التالي:
+{
+  "examTitle": "عنوان النموذج",
+  "questions": [
+    {
+      "type": "mcq",
+      "difficulty": "سهل",
+      "marks": 2,
+      "questionText": "نص السؤال",
+      "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
+      "correctAnswer": "خيار 1",
+      "sourceNote": "التعليل أو المرجع المختصر من المادة"
+    }
+  ]
+}
+2) لا تستخدم علامات تنصيص مزدوجة داخل النصوص العربية أبداً (استخدم أقواساً مثل « » بدلاً منها).
+3) لا تضع أسطراً جديدة خام داخل النصوص.
+4) تأكد من صحة الإجابة النموذجية علمياً ولغوياً بنسبة 100%.
       `.trim();
 
-      const parts = uploadedFiles.map(f => ({
-        inlineData: { mimeType: f.mimeType, data: f.base64 }
-      }));
+      const parts = uploadedFiles.map(f => ({ inlineData: { mimeType: f.mimeType, data: f.base64 } }));
       parts.push({ text: promptText });
 
-      generateBtn.disabled = true;
-      showStatus(genStatus, "جارٍ قراءة المادة وتوليد الأسئلة... انتظر نحو 10 إلى 25 ثانية.", "info");
+      $("generateBtn").disabled = true;
+      $("genLoader").classList.add("active");
+      showStatus($("genStatus"), "جارٍ تحليل المادة وتصميم النموذج الامتحاني...", "info");
 
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts }],
-            generationConfig: {
-              temperature: 0.3,
-              responseMimeType: "application/json",
-              responseSchema: examSchema
-            }
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          const errMsg = data?.error?.message || `خطأ HTTP ${response.status}`;
-          throw new Error(errMsg);
+        const { parsed, modelUsed } = await runGeminiWithFallback(parts, $("genStatus"));
+        if (!parsed || !Array.isArray(parsed.questions) || !parsed.questions.length) {
+          throw new Error("لم يتم استلام أسئلة صالحة من النموذج.");
         }
 
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) {
-          throw new Error("لم يُرجع النموذج نصاً. حاول تجربة نموذج آخر من القائمة.");
-        }
+        currentExam = {
+          id: "exam_" + Date.now(),
+          examTitle: parsed.examTitle || titleHint || "نموذج امتحاني",
+          stage,
+          createdAt: new Date().toLocaleDateString("ar-EG"),
+          questions: parsed.questions.map(q => ({
+            type: ["mcq", "tf", "fill", "essay"].includes(q.type) ? q.type : "mcq",
+            difficulty: q.difficulty || "متوسط",
+            marks: Number(q.marks) || 2,
+            questionText: String(q.questionText || ""),
+            options: Array.isArray(q.options) ? q.options.map(String) : (q.type === "tf" ? ["صح", "خطأ"] : []),
+            correctAnswer: String(q.correctAnswer || ""),
+            sourceNote: String(q.sourceNote || "")
+          }))
+        };
 
-        const examObj = JSON.parse(rawText);
-        localStorage.setItem("exam_last_result", JSON.stringify(examObj));
-        renderExam(examObj);
-        showStatus(genStatus, `تم توليد ${examObj.questions.length} أسئلة بنجاح.`, "success");
+        saveCurrentExamLocal();
+        showStatus($("genStatus"), `تم توليد ${currentExam.questions.length} أسئلة بنجاح (${modelUsed}). جارٍ فتح المحرر...`, "success");
+        setTimeout(() => navigateTo("editor"), 550);
       } catch (err) {
-        showStatus(genStatus, "حدث خطأ: " + err.message, "error");
+        showStatus($("genStatus"), "خطأ: " + err.message, "error");
       } finally {
-        generateBtn.disabled = false;
+        $("generateBtn").disabled = false;
+        $("genLoader").classList.remove("active");
       }
     });
 
-    function typeLabel(t) {
-      if (t === "mcq") return "اختيار من متعدد";
-      if (t === "tf") return "صح وخطأ";
-      return "مقالي";
+    function saveCurrentExamLocal() {
+      if (currentExam) {
+        localStorage.setItem("exam_current_v2", JSON.stringify(currentExam));
+      }
     }
 
-    function renderExam(exam) {
-      if (!exam || !Array.isArray(exam.questions)) return;
-      resultCard.classList.remove("hidden");
-      const sumMarks = exam.questions.reduce((acc, q) => acc + (Number(q.marks) || 0), 0);
-      resultTitle.textContent = `${exam.examTitle || "النموذج الامتحاني"} (${exam.questions.length} أسئلة | ${sumMarks} درجة)`;
+    function loadBank() {
+      try {
+        examBank = JSON.parse(localStorage.getItem("exam_bank_v2") || "[]");
+        if (!Array.isArray(examBank)) examBank = [];
+      } catch (_) {
+        examBank = [];
+      }
+    }
 
-      questionsContainer.innerHTML = "";
-      exam.questions.forEach((q, i) => {
+    function saveBank() {
+      localStorage.setItem("exam_bank_v2", JSON.stringify(examBank));
+    }
+
+    /* ============================================================
+       PAGE 2: INTERACTIVE EDITOR + AI SINGLE-QUESTION REPLACE + BANK
+    ============================================================ */
+    function renderEditor() {
+      renderBank();
+      const hasExam = !!(currentExam && Array.isArray(currentExam.questions));
+      $("editorEmptyMsg").classList.toggle("hidden", hasExam);
+      $("editorControls").classList.toggle("hidden", !hasExam);
+
+      if (!hasExam) {
+        $("editorStatsBadge").textContent = "0 سؤال";
+        $("editorQuestionsList").innerHTML = "";
+        return;
+      }
+
+      const st = computeExamStats(currentExam);
+      $("editorStatsBadge").textContent = `${st.count} سؤال • ${st.totalMarks} درجة`;
+      $("editExamTitle").value = currentExam.examTitle || "";
+
+      const box = $("editorQuestionsList");
+      box.innerHTML = "";
+
+      currentExam.questions.forEach((q, idx) => {
         const card = document.createElement("div");
         card.className = "q-card";
 
-        let optionsHtml = "";
-        if (Array.isArray(q.options) && q.options.length > 0) {
-          optionsHtml = `<ol class="q-options">${q.options.map(opt => `<li>${escapeHtml(opt)}</li>`).join("")}</ol>`;
+        if (editingIndex === idx) {
+          const optsStr = (q.options || []).join("\n");
+          card.innerHTML = `
+            <div class="badge-row"><span class="badge badge-primary">تعديل السؤال ${idx + 1}</span></div>
+            <div><label>نص السؤال</label><textarea id="ed_qtext">${escapeHtml(q.questionText)}</textarea></div>
+            <div class="row-2">
+              <div>
+                <label>النوع</label>
+                <select id="ed_type">
+                  <option value="mcq" ${q.type === "mcq" ? "selected" : ""}>اختيار من متعدد</option>
+                  <option value="tf" ${q.type === "tf" ? "selected" : ""}>صح وخطأ</option>
+                  <option value="fill" ${q.type === "fill" ? "selected" : ""}>أكمل الفراغ</option>
+                  <option value="essay" ${q.type === "essay" ? "selected" : ""}>مقالي قصير</option>
+                </select>
+              </div>
+              <div>
+                <label>الدرجة</label>
+                <input type="number" id="ed_marks" step="0.5" min="0.5" value="${escapeHtml(q.marks)}" />
+              </div>
+            </div>
+            <div><label>الخيارات (سطر لكل خيار للاختيار من متعدد)</label><textarea id="ed_opts">${escapeHtml(optsStr)}</textarea></div>
+            <div><label>الإجابة النموذجية</label><input type="text" id="ed_ans" value="${escapeHtml(q.correctAnswer)}" /></div>
+            <div><label>التعليل / المرجع</label><input type="text" id="ed_note" value="${escapeHtml(q.sourceNote || "")}" /></div>
+            <div class="row-2">
+              <button type="button" class="btn btn-success btn-sm" style="width:100%;" id="ed_save">حفظ التعديل</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="ed_cancel">إلغاء</button>
+            </div>
+          `;
+          card.querySelector("#ed_save").addEventListener("click", () => {
+            const newType = card.querySelector("#ed_type").value;
+            let newOpts = card.querySelector("#ed_opts").value.split("\n").map(s => s.trim()).filter(Boolean);
+            if (newType === "tf") newOpts = ["صح", "خطأ"];
+            if (newType === "fill" || newType === "essay") newOpts = [];
+            currentExam.questions[idx] = {
+              ...q,
+              type: newType,
+              marks: Number(card.querySelector("#ed_marks").value) || 1,
+              questionText: card.querySelector("#ed_qtext").value.trim(),
+              options: newOpts,
+              correctAnswer: card.querySelector("#ed_ans").value.trim(),
+              sourceNote: card.querySelector("#ed_note").value.trim()
+            };
+            editingIndex = -1;
+            saveCurrentExamLocal();
+            renderEditor();
+          });
+          card.querySelector("#ed_cancel").addEventListener("click", () => {
+            editingIndex = -1;
+            renderEditor();
+          });
+        } else {
+          const optsHtml = (q.options && q.options.length)
+            ? `<ol class="q-opts">${q.options.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ol>`
+            : "";
+          card.innerHTML = `
+            <div class="badge-row">
+              <span class="badge badge-primary">س ${idx + 1}</span>
+              <span class="badge">${typeLabel(q.type)}</span>
+              <span class="badge">${escapeHtml(q.difficulty || "متوسط")}</span>
+              <span class="badge badge-green">${escapeHtml(q.marks)} درجة</span>
+            </div>
+            <div class="q-text">${escapeHtml(q.questionText)}</div>
+            ${optsHtml}
+            <div class="answer-box">
+              <strong>الإجابة:</strong> ${escapeHtml(q.correctAnswer)}
+              ${q.sourceNote ? `<br/><strong>التعليل:</strong> ${escapeHtml(q.sourceNote)}` : ""}
+            </div>
+            <div class="row-flex">
+              <button type="button" class="btn btn-secondary btn-sm" data-act="edit">✏️ تعديل</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="replace">✨ استبدال AI</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="up">⬆️</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="down">⬇️</button>
+              <button type="button" class="btn btn-danger btn-sm" data-act="del">🗑️</button>
+            </div>
+          `;
+          card.querySelector('[data-act="edit"]').addEventListener("click", () => { editingIndex = idx; renderEditor(); });
+          card.querySelector('[data-act="replace"]').addEventListener("click", () => replaceSingleQuestionAI(idx));
+          card.querySelector('[data-act="up"]').addEventListener("click", () => {
+            if (idx > 0) {
+              [currentExam.questions[idx - 1], currentExam.questions[idx]] = [currentExam.questions[idx], currentExam.questions[idx - 1]];
+              saveCurrentExamLocal(); renderEditor();
+            }
+          });
+          card.querySelector('[data-act="down"]').addEventListener("click", () => {
+            if (idx < currentExam.questions.length - 1) {
+              [currentExam.questions[idx + 1], currentExam.questions[idx]] = [currentExam.questions[idx], currentExam.questions[idx + 1]];
+              saveCurrentExamLocal(); renderEditor();
+            }
+          });
+          card.querySelector('[data-act="del"]').addEventListener("click", () => {
+            currentExam.questions.splice(idx, 1);
+            saveCurrentExamLocal(); renderEditor();
+          });
         }
-
-        card.innerHTML = `
-          <div class="q-badges">
-            <span class="badge">سؤال ${i + 1}</span>
-            <span class="badge">${typeLabel(q.type)}</span>
-            <span class="badge">${escapeHtml(q.difficulty)}</span>
-            <span class="badge badge-mark">${escapeHtml(q.marks)} درجة</span>
-          </div>
-          <div class="q-text">${escapeHtml(q.questionText)}</div>
-          ${optionsHtml}
-          <div class="answer-box ${showAnswers ? "" : "hidden"}">
-            <strong>الإجابة النموذجية:</strong> ${escapeHtml(q.correctAnswer)}<br />
-            <strong>المرجع في الملف:</strong> ${escapeHtml(q.sourceNote)}
-          </div>
-        `;
-        questionsContainer.appendChild(card);
+        box.appendChild(card);
       });
     }
 
-    toggleAnswersBtn.addEventListener("click", () => {
-      showAnswers = !showAnswers;
-      document.querySelectorAll(".answer-box").forEach(box => {
-        box.classList.toggle("hidden", !showAnswers);
+    async function replaceSingleQuestionAI(idx) {
+      const target = currentExam.questions[idx];
+      showStatus($("editorStatus"), `جارٍ توليد سؤال بديل للسؤال رقم ${idx + 1}...`, "info");
+      const existingTexts = currentExam.questions.map(q => q.questionText).join(" | ");
+      const prompt = `
+استبدل السؤال التالي بسؤال جديد مختلف تماماً ولا يكرر أياً من الأسئلة الموجودة.
+الموضوع: ${currentExam.examTitle}
+النوع المطلوب: ${target.type}
+الصعوبة: ${target.difficulty}
+الدرجة: ${target.marks}
+الأسئلة الحالية الممنوع تكرارها: ${existingTexts}
+أعد JSON بهذا الشكل فقط:
+{"question":{"type":"${target.type}","difficulty":"${target.difficulty}","marks":${target.marks},"questionText":"نص السؤال الجديد","options":${target.type === "tf" ? '["صح","خطأ"]' : (target.type === "mcq" ? '["أ","ب","ج","د"]' : '[]')},"correctAnswer":"الإجابة الصحيحة","sourceNote":"التعليل"}}
+      `.trim();
+
+      const parts = uploadedFiles.map(f => ({ inlineData: { mimeType: f.mimeType, data: f.base64 } }));
+      parts.push({ text: prompt });
+
+      try {
+        const { parsed } = await runGeminiWithFallback(parts, $("editorStatus"));
+        const newQ = parsed.question || (parsed.questions && parsed.questions[0]);
+        if (!newQ || !newQ.questionText) throw new Error("لم يتم توليد سؤال بديل صالح.");
+        currentExam.questions[idx] = {
+          type: newQ.type || target.type,
+          difficulty: newQ.difficulty || target.difficulty,
+          marks: Number(newQ.marks) || target.marks,
+          questionText: String(newQ.questionText),
+          options: Array.isArray(newQ.options) ? newQ.options.map(String) : target.options,
+          correctAnswer: String(newQ.correctAnswer || ""),
+          sourceNote: String(newQ.sourceNote || "")
+        };
+        saveCurrentExamLocal();
+        renderEditor();
+        showStatus($("editorStatus"), `تم استبدال السؤال رقم ${idx + 1} بنجاح.`, "success");
+      } catch (err) {
+        showStatus($("editorStatus"), "فشل الاستبدال: " + err.message, "error");
+      }
+    }
+
+    $("editExamTitle").addEventListener("input", () => {
+      if (currentExam) {
+        currentExam.examTitle = $("editExamTitle").value;
+        saveCurrentExamLocal();
+      }
+    });
+
+    $("addManualQBtn").addEventListener("click", () => {
+      if (!currentExam) {
+        currentExam = { id: "exam_" + Date.now(), examTitle: "نموذج جديد", createdAt: new Date().toLocaleDateString("ar-EG"), questions: [] };
+      }
+      currentExam.questions.push({
+        type: "mcq",
+        difficulty: "متوسط",
+        marks: 2,
+        questionText: "اكتب نص السؤال الجديد هنا...",
+        options: ["الخيار الأول", "الخيار الثاني", "الخيار الثالث", "الخيار الرابع"],
+        correctAnswer: "الخيار الأول",
+        sourceNote: ""
       });
+      editingIndex = currentExam.questions.length - 1;
+      saveCurrentExamLocal();
+      renderEditor();
+    });
+
+    $("saveToBankBtn").addEventListener("click", () => {
+      if (!currentExam || !currentExam.questions.length) return;
+      currentExam.examTitle = $("editExamTitle").value.trim() || currentExam.examTitle;
+      const copy = JSON.parse(JSON.stringify(currentExam));
+      const existingIdx = examBank.findIndex(e => e.id === copy.id);
+      if (existingIdx >= 0) examBank[existingIdx] = copy;
+      else examBank.unshift(copy);
+      saveBank();
+      renderBank();
+      showStatus($("editorStatus"), "تم حفظ النموذج في بنك النماذج بنجاح.", "success");
+    });
+
+    $("goQuizFromEditorBtn").addEventListener("click", () => navigateTo("quiz"));
+    $("goExportFromEditorBtn").addEventListener("click", () => navigateTo("export"));
+
+    function renderBank() {
+      $("bankCountBadge").textContent = String(examBank.length);
+      const list = $("bankList");
+      list.innerHTML = "";
+      if (!examBank.length) {
+        list.innerHTML = `<div class="hint">لا توجد نماذج محفوظة في البنك بعد.</div>`;
+        return;
+      }
+      examBank.forEach((ex, i) => {
+        const st = computeExamStats(ex);
+        const div = document.createElement("div");
+        div.className = "bank-item";
+        div.innerHTML = `
+          <div style="font-weight:800; color:var(--primary-dark);">${escapeHtml(ex.examTitle)}</div>
+          <div class="hint">${st.count} أسئلة • ${st.totalMarks} درجة • ${escapeHtml(ex.createdAt || "")}</div>
+          <div class="row-flex">
+            <button type="button" class="btn btn-primary btn-sm" data-b="open">فتح</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-b="quiz">اختبار</button>
+            <button type="button" class="btn btn-danger btn-sm" data-b="del">حذف</button>
+          </div>
+        `;
+        div.querySelector('[data-b="open"]').addEventListener("click", () => {
+          currentExam = JSON.parse(JSON.stringify(ex));
+          editingIndex = -1;
+          saveCurrentExamLocal();
+          renderEditor();
+          showStatus($("editorStatus"), "تم فتح النموذج من البنك.", "success");
+        });
+        div.querySelector('[data-b="quiz"]').addEventListener("click", () => {
+          currentExam = JSON.parse(JSON.stringify(ex));
+          saveCurrentExamLocal();
+          navigateTo("quiz");
+        });
+        div.querySelector('[data-b="del"]').addEventListener("click", () => {
+          examBank.splice(i, 1);
+          saveBank();
+          renderBank();
+        });
+        list.appendChild(div);
+      });
+    }
+
+    /* ============================================================
+       PAGE 3: LIVE 3D INTERACTIVE QUIZ ENGINE + CONFETTI + SCORE RETURN
+    ============================================================ */
+    function refreshQuizStartScreen() {
+      stopQuizTimer();
+      $("quizStartCard").classList.remove("hidden");
+      $("quizActiveCard").classList.add("hidden");
+      $("quizResultCard").classList.add("hidden");
+
+      const hasExam = !!(currentExam && currentExam.questions && currentExam.questions.length);
+      $("quizNoExamMsg").classList.toggle("hidden", hasExam);
+      $("quizStartForm").classList.toggle("hidden", !hasExam);
+      if (!hasExam) return;
+
+      const st = computeExamStats(currentExam);
+      const id = studentLinkConfig || getIdentity();
+      $("quizMetaBadge").textContent = `${st.count} أسئلة • ${st.totalMarks} درجة`;
+      $("quizIntroSummary").innerHTML = `
+        ${escapeHtml(currentExam.examTitle)}<br/>
+        <span style="font-size:0.82rem; font-weight:700;">
+          ${id.school ? escapeHtml(id.school) + " • " : ""}
+          ${id.teacher ? "المعلم: " + escapeHtml(id.teacher) + " • " : ""}
+          المدة المقترحة: ${id.duration || 30} دقيقة
+        </span>
+      `;
+    }
+
+    function stopQuizTimer() {
+      if (quizState.timerId) {
+        clearInterval(quizState.timerId);
+        quizState.timerId = null;
+      }
+    }
+
+    $("startQuizBtn").addEventListener("click", () => {
+      if (!currentExam || !currentExam.questions.length) return;
+      const name = $("studentNameInput").value.trim();
+      if (isStudentOnlyMode && !name) {
+        alert("يرجى كتابة اسمك الكامل أولاً قبل بدء الاختبار.");
+        $("studentNameInput").focus();
+        return;
+      }
+
+      quizState = {
+        mode: $("quizModeChips").querySelector(".chip.selected")?.dataset.qmode || "instant",
+        idx: 0,
+        answers: {},
+        startedAt: Date.now(),
+        timerId: null,
+        studentName: name || "طالب",
+        studentClass: $("studentClassInput").value.trim(),
+        verifyCode: "EX-" + Math.random().toString(36).substring(2, 7).toUpperCase()
+      };
+
+      $("quizStartCard").classList.add("hidden");
+      $("quizResultCard").classList.add("hidden");
+      $("quizActiveCard").classList.remove("hidden");
+
+      quizState.timerId = setInterval(() => {
+        const sec = Math.floor((Date.now() - quizState.startedAt) / 1000);
+        $("quizTimerLabel").textContent = "⏱️ " + formatTimeMMSS(sec);
+      }, 1000);
+
+      renderQuizQuestion();
+    });
+
+    function computeLiveScore() {
+      return Object.values(quizState.answers).reduce((s, a) => s + (Number(a.marksEarned) || 0), 0);
+    }
+
+    function renderQuizQuestion() {
+      const qs = currentExam.questions;
+      const idx = quizState.idx;
+      const q = qs[idx];
+      const existing = quizState.answers[idx];
+
+      $("quizStepLabel").textContent = `السؤال ${idx + 1} من ${qs.length}`;
+      $("quizProgressFill").style.width = `${Math.round(((idx + 1) / qs.length) * 100)}%`;
+      $("quizScoreLiveLabel").textContent = quizState.mode === "instant" ? `${computeLiveScore()} درجة` : "وضع الامتحان";
+
+      $("quizQBadges").innerHTML = `
+        <span class="badge">${typeLabel(q.type)}</span>
+        <span class="badge">${escapeHtml(q.difficulty || "متوسط")}</span>
+        <span class="badge badge-primary">${escapeHtml(q.marks)} درجة</span>
+      `;
+      $("quizQText").textContent = q.questionText;
+
+      const optArea = $("quizOptionsArea");
+      const txtArea = $("quizTextAnswerArea");
+      const fb = $("quizInstantFeedback");
+      optArea.innerHTML = "";
+      hideStatus(fb);
+
+      const letters = ["أ", "ب", "ج", "د", "هـ"];
+      if ((q.type === "mcq" || q.type === "tf") && Array.isArray(q.options) && q.options.length) {
+        txtArea.classList.add("hidden");
+        q.options.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.innerHTML = `<span class="opt-letter">${letters[oi] || (oi + 1)}</span><span>${escapeHtml(opt)}</span>`;
+
+          if (existing) {
+            if (quizState.mode === "instant") {
+              btn.disabled = true;
+              const isRightOpt = normalizeArabic(opt) === normalizeArabic(q.correctAnswer);
+              const isPicked = normalizeArabic(opt) === normalizeArabic(existing.userAnswer);
+              if (isRightOpt) btn.classList.add("correct");
+              else if (isPicked) btn.classList.add("wrong");
+            } else if (normalizeArabic(opt) === normalizeArabic(existing.userAnswer)) {
+              btn.classList.add("selected");
+            }
+          }
+
+          btn.addEventListener("click", () => handleChoiceAnswer(idx, opt));
+          optArea.appendChild(btn);
+        });
+      } else {
+        txtArea.classList.remove("hidden");
+        $("quizTextAnswerInput").value = existing ? existing.userAnswer : "";
+        $("quizTextAnswerInput").disabled = !!(existing && quizState.mode === "instant");
+        $("submitTextAnswerBtn").disabled = !!(existing && quizState.mode === "instant");
+      }
+
+      if (existing && quizState.mode === "instant") {
+        showInstantFeedbackBox(q, existing);
+      }
+
+      $("quizPrevBtn").disabled = idx === 0;
+      $("quizNextBtn").textContent = idx === qs.length - 1 ? "إنهاء وعرض النتيجة 🏆" : "السؤال التالي ⬅️";
+    }
+
+    function showInstantFeedbackBox(q, ansObj) {
+      const fb = $("quizInstantFeedback");
+      if (ansObj.isCorrect) {
+        showStatus(fb, `✅ إجابة صحيحة! (+${ansObj.marksEarned} درجة)${q.sourceNote ? "\nالتعليل: " + q.sourceNote : ""}`, "success");
+      } else if (q.type === "essay") {
+        showStatus(fb, `📝 تم تسجيل إجابتك. الإجابة النموذجية: ${q.correctAnswer}`, "info");
+      } else {
+        showStatus(fb, `❌ الإجابة الصحيحة هي: ${q.correctAnswer}${q.sourceNote ? "\nالتعليل: " + q.sourceNote : ""}`, "error");
+      }
+    }
+
+    function handleChoiceAnswer(idx, picked) {
+      const q = currentExam.questions[idx];
+      const isCorrect = normalizeArabic(picked) === normalizeArabic(q.correctAnswer);
+      quizState.answers[idx] = {
+        userAnswer: picked,
+        isCorrect,
+        marksEarned: isCorrect ? (Number(q.marks) || 0) : 0
+      };
+      renderQuizQuestion();
+    }
+
+    $("submitTextAnswerBtn").addEventListener("click", () => {
+      const idx = quizState.idx;
+      const q = currentExam.questions[idx];
+      const val = $("quizTextAnswerInput").value.trim();
+      if (!val) return;
+
+      let isCorrect = false;
+      let earned = 0;
+      if (q.type === "fill") {
+        isCorrect = normalizeArabic(val) === normalizeArabic(q.correctAnswer) ||
+                    normalizeArabic(q.correctAnswer).includes(normalizeArabic(val));
+        earned = isCorrect ? (Number(q.marks) || 0) : 0;
+      } else {
+        // Essay: award proportional credit by keyword overlap
+        const kw = normalizeArabic(q.correctAnswer).split(" ").filter(w => w.length > 2);
+        const ansNorm = normalizeArabic(val);
+        const hits = kw.filter(w => ansNorm.includes(w)).length;
+        const ratio = kw.length ? hits / kw.length : 0.5;
+        if (ratio >= 0.45) {
+          isCorrect = true;
+          earned = Number(q.marks) || 0;
+        } else if (ratio >= 0.2) {
+          isCorrect = false;
+          earned = Math.round(((Number(q.marks) || 0) * 0.5) * 2) / 2;
+        }
+      }
+
+      quizState.answers[idx] = { userAnswer: val, isCorrect, marksEarned: earned };
+      renderQuizQuestion();
+    });
+
+    $("quizPrevBtn").addEventListener("click", () => {
+      if (quizState.idx > 0) {
+        quizState.idx--;
+        renderQuizQuestion();
+      }
+    });
+
+    $("quizNextBtn").addEventListener("click", () => {
+      // Save text answer if user typed without pressing confirm
+      const q = currentExam.questions[quizState.idx];
+      if ((q.type === "fill" || q.type === "essay") && !quizState.answers[quizState.idx]) {
+        const val = $("quizTextAnswerInput").value.trim();
+        if (val) $("submitTextAnswerBtn").click();
+      }
+
+      if (quizState.idx < currentExam.questions.length - 1) {
+        quizState.idx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function getEncouragement(pct, name) {
+      if (pct >= 90) return {
+        title: `🌟 ممتاز يا ${name}! أداء استثنائي`,
+        msg: "إتقان رائع للمادة وتركيز عالٍ جداً. استمر على هذا المستوى المشرّف!"
+      };
+      if (pct >= 75) return {
+        title: `🔥 جيد جداً يا ${name}!`,
+        msg: "أداء قوي ومشجّع جداً، بقيت لمسة صغيرة لتصل إلى العلامة الكاملة!"
+      };
+      if (pct >= 60) return {
+        title: `💪 جيد يا ${name}، أحسنت المحاولة`,
+        msg: "أساسك جيد! راجع الأسئلة التي أخطأت فيها بالأسفل وستحقق نتيجة أعلى بكثير في المرة القادمة."
+      };
+      return {
+        title: `🌱 بداية طيبة يا ${name} — لا تستسلم!`,
+        msg: "كل خطأ اليوم هو خطوة نحو الإتقان غداً. راجع الإجابات النموذجية ثم اضغط «إعادة المحاولة»."
+      };
+    }
+
+    async function finishQuiz() {
+      stopQuizTimer();
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - quizState.startedAt) / 1000));
+      const elapsedStr = formatTimeMMSS(elapsedSec);
+
+      const st = computeExamStats(currentExam);
+      const earned = computeLiveScore();
+      const pct = st.totalMarks > 0 ? Math.round((earned / st.totalMarks) * 100) : 0;
+
+      $("quizActiveCard").classList.add("hidden");
+      $("quizResultCard").classList.remove("hidden");
+
+      $("quizFinalTimeBadge").textContent = "⏱️ " + elapsedStr;
+      $("scoreRing").style.setProperty("--pct", pct + "%");
+      $("scorePctText").textContent = pct + "%";
+      $("scoreFractionText").textContent = `${earned} / ${st.totalMarks}`;
+
+      const enc = getEncouragement(pct, quizState.studentName);
+      $("resultRankTitle").textContent = enc.title;
+      $("resultEncourageMsg").textContent = enc.msg;
+      $("resultVerifyCode").textContent = `رمز التحقق: ${quizState.verifyCode} • الطالب: ${quizState.studentName}`;
+
+      // Build Review List
+      const rev = $("quizReviewList");
+      rev.innerHTML = "";
+      rev.classList.add("hidden");
+      currentExam.questions.forEach((q, i) => {
+        const a = quizState.answers[i] || { userAnswer: "لم يُجب", isCorrect: false, marksEarned: 0 };
+        const div = document.createElement("div");
+        div.className = "q-card";
+        div.innerHTML = `
+          <div class="badge-row">
+            <span class="badge">س ${i + 1}</span>
+            <span class="badge ${a.isCorrect ? "badge-green" : ""}">${a.isCorrect ? "✅ صحيح" : "❌ يحتاج مراجعة"} (${a.marksEarned}/${q.marks})</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.questionText)}</div>
+          <div class="hint"><strong>إجابتك:</strong> ${escapeHtml(a.userAnswer)}</div>
+          <div class="answer-box"><strong>الإجابة الصحيحة:</strong> ${escapeHtml(q.correctAnswer)}${q.sourceNote ? "<br/><strong>التعليل:</strong> " + escapeHtml(q.sourceNote) : ""}</div>
+        `;
+        rev.appendChild(div);
+      });
+
+      if (pct >= 60) launchConfetti();
+
+      // Store last result summary for WhatsApp button
+      quizState.finalSummary = {
+        studentName: quizState.studentName,
+        studentClass: quizState.studentClass,
+        examTitle: currentExam.examTitle,
+        score: earned,
+        totalMarks: st.totalMarks,
+        percent: pct,
+        duration: elapsedStr,
+        verifyCode: quizState.verifyCode
+      };
+
+      // Auto-submit to Google Sheets Webhook if configured
+      const cfg = studentLinkConfig || getIdentity();
+      hideStatus($("autoSubmitStatus"));
+      if (cfg.webhookUrl) {
+        showStatus($("autoSubmitStatus"), "جارٍ إرسال النتيجة تلقائياً إلى سجل المعلم...", "info");
+        try {
+          await fetch(cfg.webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(quizState.finalSummary)
+          });
+          showStatus($("autoSubmitStatus"), "✅ تم تسجيل علامتك تلقائياً في سجل المعلم!", "success");
+        } catch (_) {
+          showStatus($("autoSubmitStatus"), "تعذر الإرسال التلقائي — استخدم زر واتساب بالأسفل لإرسال علامتك للمعلم.", "info");
+        }
+      }
+    }
+
+    $("sendScoreWhatsappBtn").addEventListener("click", () => {
+      const s = quizState.finalSummary;
+      if (!s) return;
+      const cfg = studentLinkConfig || getIdentity();
+      const msg = [
+        `📋 نتيجة اختبار تفاعلي`,
+        `الامتحان: ${s.examTitle}`,
+        `الطالب: ${s.studentName}${s.studentClass ? " (" + s.studentClass + ")" : ""}`,
+        `العلامة: ${s.score} من ${s.totalMarks} (${s.percent}%)`,
+        `الزمن المستغرق: ${s.duration}`,
+        `رمز التحقق: ${s.verifyCode}`
+      ].join("\n");
+
+      const waUrl = cfg.whatsapp
+        ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    $("retryQuizBtn").addEventListener("click", () => refreshQuizStartScreen());
+    $("toggleReviewMistakesBtn").addEventListener("click", () => $("quizReviewList").classList.toggle("hidden"));
+
+    function launchConfetti() {
+      const canvas = $("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ea8c1b", "#14b8a6", "#3b82f6", "#ef4444", "#22c55e", "#f59e0b"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 115) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ============================================================
+       PURE-JS A4 ARABIC CANVAS RENDERER + BINARY PDF BUILDER
+    ============================================================ */
+    function wrapArabicLines(ctx, text, maxWidth) {
+      const words = String(text || "").split(/\s+/);
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = cur ? (cur + " " + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = words[i];
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines.length ? lines : [""];
+    }
+
+    function renderA4Canvases(exam, isAnswerKey) {
+      const W = 1240, H = 1754;
+      const M = 76;
+      const contentW = W - M * 2;
+      const id = getIdentity();
+      const st = computeExamStats(exam);
+      const canvases = [];
+      let canvas, ctx, y;
+
+      function startNewPage(pageNum) {
+        canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        ctx = canvas.getContext("2d");
+        ctx.direction = "rtl";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "top";
+
+        // White sheet
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        // Formal double decorative border
+        ctx.strokeStyle = "#8a3a04";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(46, 46, W - 92, H - 92);
+
+        y = 74;
+
+        if (pageNum === 1) {
+          // Header banner box
+          ctx.fillStyle = isAnswerKey ? "#ecfdf5" : "#fffbeb";
+          ctx.fillRect(M, y, contentW, 185);
+          ctx.strokeStyle = isAnswerKey ? "#15803d" : "#b45309";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(M, y, contentW, 185);
+
+          // School / Teacher right side
+          ctx.fillStyle = "#1f2937";
+          ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+          ctx.fillText(id.school || "نموذج امتحاني رسمي", W - M - 18, y + 18);
+          ctx.font = "22px Tahoma, Arial, sans-serif";
+          ctx.fillText(`المادة: ${id.subject || exam.examTitle}`, W - M - 18, y + 56);
+          if (id.teacher) {
+            ctx.fillText(`المعلم: ${id.teacher}`, W - M - 18, y + 92);
+          }
+
+          // Left side metadata
+          ctx.textAlign = "left";
+          ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+          ctx.fillText(`الدرجة الكلية: ${st.totalMarks} درجة`, M + 18, y + 18);
+          ctx.font = "21px Tahoma, Arial, sans-serif";
+          ctx.fillText(`الزمن: ${id.duration || 30} دقيقة`, M + 18, y + 56);
+          ctx.fillText(`التاريخ: ${exam.createdAt || new Date().toLocaleDateString("ar-EG")}`, M + 18, y + 92);
+
+          // Centered Main Title
+          ctx.textAlign = "center";
+          ctx.fillStyle = isAnswerKey ? "#14532d" : "#8a3a04";
+          ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+          const mainTitle = isAnswerKey ? `سلم التصحيح — ${exam.examTitle}` : exam.examTitle;
+          ctx.fillText(mainTitle, W / 2, y + 134);
+
+          ctx.textAlign = "right";
+          y += 206;
+
+          // Student name box (only for Student version)
+          if (!isAnswerKey) {
+            ctx.fillStyle = "#f9fafb";
+            ctx.fillRect(M, y, contentW, 64);
+            ctx.strokeStyle = "#9ca3af";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(M, y, contentW, 64);
+            ctx.fillStyle = "#111827";
+            ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+            ctx.fillText("اسم الطالب: .........................................................", W - M - 18, y + 19);
+            ctx.textAlign = "left";
+            ctx.fillText(`العلامة:  ........ / ${st.totalMarks}`, M + 18, y + 19);
+            ctx.textAlign = "right";
+            y += 86;
+          } else {
+            y += 12;
+          }
+        }
+        canvases.push(canvas);
+      }
+
+      startNewPage(1);
+      const letters = ["أ", "ب", "ج", "د", "هـ"];
+
+      exam.questions.forEach((q, i) => {
+        // Measure block height roughly to prevent clipping across pages
+        ctx.font = "bold 25px Tahoma, Arial, sans-serif";
+        const qLines = wrapArabicLines(ctx, `${i + 1}) ${q.questionText}`, contentW - 130);
+        let estH = qLines.length * 38 + 26;
+        if (q.options && q.options.length) estH += q.options.length * 40 + 10;
+        if (q.type === "essay" && !isAnswerKey) estH += 110;
+        if (isAnswerKey) estH += 85;
+
+        if (y + estH > H - 110) {
+          startNewPage(canvases.length + 1);
+        }
+
+        // Question card light band
+        ctx.fillStyle = "#fdfbf7";
+        ctx.fillRect(M, y, contentW, qLines.length * 38 + 18);
+        ctx.strokeStyle = "#e5dfd3";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(M, y, contentW, qLines.length * 38 + 18);
+
+        // Marks pill on left
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#8a3a04";
+        ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+        ctx.fillText(`(${q.marks} درجة)`, M + 14, y + 12);
+
+        // Question text
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#111827";
+        ctx.font = "bold 25px Tahoma, Arial, sans-serif";
+        qLines.forEach((ln, li) => {
+          ctx.fillText(ln, W - M - 14, y + 10 + li * 38);
+        });
+        y += qLines.length * 38 + 28;
+
+        // Options
+        if (q.options && q.options.length) {
+          ctx.font = "23px Tahoma, Arial, sans-serif";
+          q.options.forEach((opt, oi) => {
+            const isAns = isAnswerKey && normalizeArabic(opt) === normalizeArabic(q.correctAnswer);
+            ctx.fillStyle = isAns ? "#15803d" : "#1f2937";
+            if (isAns) ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+            else ctx.font = "23px Tahoma, Arial, sans-serif";
+            const prefix = isAns ? `✔ (${letters[oi] || (oi + 1)}) ` : `○ (${letters[oi] || (oi + 1)}) `;
+            const oLines = wrapArabicLines(ctx, prefix + opt, contentW - 50);
+            oLines.forEach(ol => {
+              ctx.fillText(ol, W - M - 36, y);
+              y += 34;
+            });
+            y += 4;
+          });
+        }
+
+        // Essay dashed answer lines for student
+        if (q.type === "essay" && !isAnswerKey) {
+          ctx.strokeStyle = "#9ca3af";
+          ctx.setLineDash([8, 6]);
+          ctx.lineWidth = 1.5;
+          for (let l = 0; l < 3; l++) {
+            y += 34;
+            ctx.beginPath();
+            ctx.moveTo(M + 20, y);
+            ctx.lineTo(W - M - 20, y);
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+          y += 14;
+        }
+
+        // Answer key box
+        if (isAnswerKey) {
+          ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+          const ansLines = wrapArabicLines(ctx, `الإجابة النموذجية: ${q.correctAnswer}`, contentW - 36);
+          const noteLines = q.sourceNote ? wrapArabicLines(ctx, `التعليل: ${q.sourceNote}`, contentW - 36) : [];
+          const boxH = (ansLines.length + noteLines.length) * 30 + 20;
+          if (y + boxH > H - 105) startNewPage(canvases.length + 1);
+          ctx.fillStyle = "#f0fdf4";
+          ctx.fillRect(M + 10, y, contentW - 20, boxH);
+          ctx.strokeStyle = "#86efac";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(M + 10, y, contentW - 20, boxH);
+          ctx.fillStyle = "#14532d";
+          let ay = y + 10;
+          ansLines.forEach(al => { ctx.fillText(al, W - M - 24, ay); ay += 30; });
+          ctx.font = "20px Tahoma, Arial, sans-serif";
+          noteLines.forEach(nl => { ctx.fillText(nl, W - M - 24, ay); ay += 30; });
+          y += boxH + 10;
+        }
+
+        y += 16;
+      });
+
+      // Footers on all pages
+      const totalP = canvases.length;
+      canvases.forEach((c, idx) => {
+        const fctx = c.getContext("2d");
+        fctx.direction = "rtl";
+        fctx.fillStyle = "#6b7280";
+        fctx.font = "19px Tahoma, Arial, sans-serif";
+        fctx.textAlign = "center";
+        fctx.fillText(`صفحة ${idx + 1} من ${totalP}${id.teacher ? "  —  " + id.teacher : ""}`, W / 2, H - 84);
+      });
+
+      return canvases;
+    }
+
+    function buildPdfBase64FromCanvases(canvases) {
+      const jpegPages = canvases.map(c => {
+        const dataUrl = c.toDataURL("image/jpeg", 0.90);
+        const b64 = dataUrl.split(",")[1];
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return { bytes, w: c.width, h: c.height };
+      });
+
+      const chunks = [];
+      const offsets = [];
+      let pos = 0;
+
+      function pushBytes(u8) { chunks.push(u8); pos += u8.length; }
+      function pushStr(str) {
+        const u8 = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) u8[i] = str.charCodeAt(i) & 0xff;
+        pushBytes(u8);
+      }
+
+      pushStr("%PDF-1.4\n%\xff\xff\xff\xff\n");
+      const pageRefs = jpegPages.map((_, i) => `${5 + i * 3} 0 R`).join(" ");
+
+      offsets.push(pos);
+      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      offsets.push(pos);
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [ ${pageRefs} ] /Count ${jpegPages.length} >>\nendobj\n`);
+
+      jpegPages.forEach((pg, i) => {
+        const imgId = 3 + i * 3;
+        const cntId = 4 + i * 3;
+        const pgId = 5 + i * 3;
+
+        offsets.push(pos);
+        pushStr(
+          `${imgId} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>\nstream\n`
+        );
+        pushBytes(pg.bytes);
+        pushStr("\nendstream\nendobj\n");
+
+        const streamStr = `q\n595.28 0 0 841.89 0 0 cm\n/Im${i} Do\nQ\n`;
+        offsets.push(pos);
+        pushStr(`${cntId} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+
+        offsets.push(pos);
+        pushStr(
+          `${pgId} 0 obj\n` +
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ` +
+          `/Resources << /XObject << /Im${i} ${imgId} 0 R >> >> /Contents ${cntId} 0 R >>\nendobj\n`
+        );
+      });
+
+      const xrefPos = pos;
+      const totalObjs = 1 + offsets.length;
+      pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      offsets.forEach(off => pushStr(String(off).padStart(10, "0") + " 00000 n \n"));
+      pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+
+      const totalLen = chunks.reduce((s, c) => s + c.length, 0);
+      const merged = new Uint8Array(totalLen);
+      let cursor = 0;
+      chunks.forEach(c => { merged.set(c, cursor); cursor += c.length; });
+      return uint8ToBase64(merged);
+    }
+
+    /* ============================================================
+       PAGE 4: EXPORT HANDLERS (PDF, PNG, WORD, STANDALONE HTML, LINK)
+    ============================================================ */
+    function refreshExportScreen() {
+      const hasExam = !!(currentExam && currentExam.questions && currentExam.questions.length);
+      $("exportNoExamMsg").classList.toggle("hidden", hasExam);
+      $("exportHub").classList.toggle("hidden", !hasExam);
+    }
+
+    async function handlePdfExport(isAnswerKey) {
+      if (!currentExam) return;
+      showStatus($("exportStatus"), "جارٍ رسم صفحات A4 وتوليد ملف PDF...", "info");
+      try {
+        const canvases = renderA4Canvases(currentExam, isAnswerKey);
+        const pdfB64 = buildPdfBase64FromCanvases(canvases);
+        const fname = (isAnswerKey ? "answer-key-" : "exam-student-") + Date.now() + ".pdf";
+        await saveOrShareFile(fname, pdfB64, "application/pdf", isAnswerKey ? "سلم التصحيح PDF" : "ورقة الطالب PDF");
+        showStatus($("exportStatus"), `تم تجهيز ملف PDF بنجاح (${canvases.length} صفحة A4).`, "success");
+      } catch (e) {
+        showStatus($("exportStatus"), "تعذر تصدير PDF: " + e.message, "error");
+      }
+    }
+
+    $("exportStudentPdfBtn").addEventListener("click", () => handlePdfExport(false));
+    $("exportTeacherPdfBtn").addEventListener("click", () => handlePdfExport(true));
+
+    function handlePngExport(isAnswerKey) {
+      if (!currentExam) return;
+      showStatus($("exportStatus"), "جارٍ توليد صور A4 عالية الدقة...", "info");
+      const canvases = renderA4Canvases(currentExam, isAnswerKey);
+      const gal = $("pngPreviewGallery");
+      gal.innerHTML = "";
+      canvases.forEach((c, idx) => {
+        const dataUrl = c.toDataURL("image/png");
+        const b64 = dataUrl.split(",")[1];
+        const wrap = document.createElement("div");
+        wrap.style.display = "flex";
+        wrap.style.flexDirection = "column";
+        wrap.style.gap = "6px";
+        wrap.innerHTML = `
+          <img class="a4-preview-img" src="${dataUrl}" alt="صفحة ${idx + 1}" />
+          <button type="button" class="btn btn-primary btn-sm">💾 حفظ / مشاركة صفحة ${idx + 1} (PNG)</button>
+        `;
+        wrap.querySelector("button").addEventListener("click", async () => {
+          const fname = `${isAnswerKey ? "key" : "exam"}-page-${idx + 1}.png`;
+          await saveOrShareFile(fname, b64, "image/png", `صفحة ${idx + 1}`);
+        });
+        gal.appendChild(wrap);
+      });
+      showStatus($("exportStatus"), `تم توليد ${canvases.length} صورة A4 عالية الدقة بالأسفل.`, "success");
+    }
+
+    $("exportStudentPngBtn").addEventListener("click", () => handlePngExport(false));
+    $("exportTeacherPngBtn").addEventListener("click", () => handlePngExport(true));
+
+    $("exportWordBtn").addEventListener("click", async () => {
+      if (!currentExam) return;
+      const id = getIdentity();
+      const st = computeExamStats(currentExam);
+      const qHtml = currentExam.questions.map((q, i) => `
+        <p style="font-weight:bold; margin-top:14px;">${i + 1}) ${escapeHtml(q.questionText)} <span style="color:#8a3a04;">(${q.marks} درجة)</span></p>
+        ${(q.options && q.options.length) ? `<ol type="a" style="margin-right:24px;">${q.options.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ol>` : `<p>............................................................................</p>`}
+      `).join("");
+
+      const keyHtml = currentExam.questions.map((q, i) => `
+        <li><strong>س ${i + 1}:</strong> ${escapeHtml(q.correctAnswer)}${q.sourceNote ? " — <em>" + escapeHtml(q.sourceNote) + "</em>" : ""}</li>
+      `).join("");
+
+      const docStr = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar">
+<head><meta charset="utf-8"><title>${escapeHtml(currentExam.examTitle)}</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:1.7;padding:24px;}table{width:100%;border-collapse:collapse;margin-bottom:16px;}td{border:1px solid #999;padding:8px;}</style>
+</head><body>
+<table>
+  <tr><td><strong>المدرسة:</strong> ${escapeHtml(id.school || "—")}</td><td><strong>الدرجة الكلية:</strong> ${st.totalMarks}</td></tr>
+  <tr><td><strong>العنوان:</strong> ${escapeHtml(currentExam.examTitle)}</td><td><strong>الزمن:</strong> ${id.duration || 30} دقيقة</td></tr>
+  <tr><td><strong>اسم الطالب:</strong> ...........................</td><td><strong>المعلم:</strong> ${escapeHtml(id.teacher || "—")}</td></tr>
+</table>
+${qHtml}
+<hr style="margin:28px 0;"/>
+<h3>سلم التصحيح للمعلم</h3>
+<ol>${keyHtml}</ol>
+</body></html>`.trim();
+
+      const b64 = stringToBase64Utf8("\uFEFF" + docStr);
+      await saveOrShareFile("exam-" + Date.now() + ".doc", b64, "application/msword", "ملف وورد للامتحان");
+      showStatus($("exportStatus"), "تم تصدير ملف Word (.doc) بنجاح.", "success");
+    });
+
+    function buildStudentPayloadObject() {
+      const id = getIdentity();
+      return {
+        t: currentExam.examTitle,
+        sc: id.school,
+        tc: id.teacher,
+        du: id.duration || 30,
+        wa: id.whatsapp,
+        wh: id.webhookUrl,
+        qs: currentExam.questions.map(q => ({
+          y: q.type,
+          d: q.difficulty,
+          m: q.marks,
+          q: q.questionText,
+          o: q.options || [],
+          a: q.correctAnswer,
+          n: q.sourceNote || ""
+        }))
+      };
+    }
+
+    function expandStudentPayload(p) {
+      return {
+        exam: {
+          id: "shared_" + Date.now(),
+          examTitle: p.t || "اختبار تفاعلي",
+          createdAt: new Date().toLocaleDateString("ar-EG"),
+          questions: (p.qs || []).map(x => ({
+            type: x.y || "mcq",
+            difficulty: x.d || "متوسط",
+            marks: Number(x.m) || 1,
+            questionText: x.q || "",
+            options: Array.isArray(x.o) ? x.o : [],
+            correctAnswer: x.a || "",
+            sourceNote: x.n || ""
+          }))
+        },
+        config: {
+          school: p.sc || "",
+          teacher: p.tc || "",
+          duration: p.du || 30,
+          whatsapp: p.wa || "",
+          webhookUrl: p.wh || ""
+        }
+      };
+    }
+
+    $("exportInteractiveHtmlBtn").addEventListener("click", async () => {
+      if (!currentExam) return;
+      showStatus($("exportStatus"), "جارٍ بناء ملف الاختبار التفاعلي المستقل للطلاب...", "info");
+      try {
+        const payload = buildStudentPayloadObject();
+        const encoded = await encodePayloadForUrl(payload);
+        // Embed current full HTML with pre-injected hash token so student opens straight into Student Mode offline!
+        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const injectScript = `<script>window.__EMBEDDED_QUIZ_TOKEN__ = ${JSON.stringify(encoded)};<\/script>`;
+        fullHtml = fullHtml.replace("</head>", injectScript + "\n</head>");
+        const b64 = stringToBase64Utf8(fullHtml);
+        await saveOrShareFile("interactive-exam-" + Date.now() + ".html", b64, "text/html", "اختبار تفاعلي للطلاب");
+        showStatus($("exportStatus"), "تم تجهيز ملف الاختبار التفاعلي! أرسله لمجموعة الطلاب ليفتحوه بالمتصفح ويحلوه فوراً.", "success");
+      } catch (e) {
+        showStatus($("exportStatus"), "خطأ في التصدير: " + e.message, "error");
+      }
+    });
+
+    $("buildStudentLinkBtn").addEventListener("click", async () => {
+      if (!currentExam) return;
+      const id = getIdentity();
+      let baseUrl = id.pagesUrl;
+      if (!baseUrl && window.location.protocol.startsWith("http")) {
+        baseUrl = window.location.origin + window.location.pathname;
+      }
+      if (!baseUrl) {
+        showStatus($("exportStatus"), "أدخل رابط GitHub Pages الخاص بك أولاً في تبويب «الإعدادات»، أو استخدم زر «تصدير ملف الاختبار التفاعلي (.html)» الذي يعمل فوراً بلا رابط!", "error");
+        return;
+      }
+      const payload = buildStudentPayloadObject();
+      const token = await encodePayloadForUrl(payload);
+      const link = baseUrl.replace(/#.*$/, "") + "#quiz=" + token;
+      $("generatedStudentLink").value = link;
+      $("generatedStudentLink").classList.remove("hidden");
+      $("linkActionRow").classList.remove("hidden");
+      showStatus($("exportStatus"), `تم إنشاء رابط الطلاب بنجاح (${link.length} حرفاً). يمكنك نسخه أو إرساله مباشرة على واتساب.`, "success");
+    });
+
+    $("copyStudentLinkBtn").addEventListener("click", async () => {
+      const link = $("generatedStudentLink").value;
+      if (!link) return;
+      try {
+        await navigator.clipboard.writeText(link);
+        showStatus($("exportStatus"), "تم نسخ رابط الاختبار بنجاح!", "success");
+      } catch (_) {
+        $("generatedStudentLink").select();
+        showStatus($("exportStatus"), "حدد الرابط وانسخه.", "info");
+      }
+    });
+
+    $("shareStudentLinkWaBtn").addEventListener("click", async () => {
+      if (!$("generatedStudentLink").value) {
+        await $("buildStudentLinkBtn").click();
+      }
+      const link = $("generatedStudentLink").value;
+      if (!link) return;
+      const text = `📝 اختبار تفاعلي جديد: ${currentExam.examTitle}\nاضغط الرابط للإجابة ومعرفة علامتك فوراً:\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    $("previewStudentModeBtn").addEventListener("click", () => {
+      navigateTo("quiz");
+    });
+
+    /* ============================================================
+       BACKUP & RESTORE BANK
+    ============================================================ */
+    $("backupBankBtn").addEventListener("click", async () => {
+      const dump = {
+        exportedAt: new Date().toISOString(),
+        bank: examBank,
+        identity: getIdentity()
+      };
+      const b64 = stringToBase64Utf8(JSON.stringify(dump, null, 2));
+      await saveOrShareFile("exams-bank-backup.json", b64, "application/json", "نسخة احتياطية لبنك الامتحانات");
+      showStatus($("backupStatus"), "تم تصدير النسخة الاحتياطية بنجاح.", "success");
+    });
+
+    $("restoreBankInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.bank)) {
+            examBank = parsed.bank;
+            saveBank();
+            renderBank();
+          }
+          showStatus($("backupStatus"), `تمت استعادة ${examBank.length} نموذج(ات) بنجاح.`, "success");
+        } catch (err) {
+          showStatus($("backupStatus"), "ملف النسخة الاحتياطية غير صالح.", "error");
+        }
+      };
+      reader.readAsText(f);
+      e.target.value = "";
+    });
+
+    /* ============================================================
+       BOOTSTRAPPING & STUDENT-ONLY MODE DETECTION
+    ============================================================ */
+    async function enterStudentOnlyMode(token) {
+      const decoded = await decodePayloadFromUrl(token);
+      if (!decoded || !decoded.qs) return false;
+      const { exam, config } = expandStudentPayload(decoded);
+      isStudentOnlyMode = true;
+      currentExam = exam;
+      studentLinkConfig = config;
+
+      document.body.classList.add("student-only");
+      $("bottomNav").classList.add("hidden");
+      $("heroTitle").textContent = exam.examTitle;
+      $("heroSub").textContent = config.school ? `${config.school}${config.teacher ? " • " + config.teacher : ""}` : "اختبار تفاعلي للطلاب";
+      $("heroBadge").textContent = "وضع الطالب";
+      $("quizModeBox").classList.add("hidden");
+
+      navigateTo("quiz");
+      return true;
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadSettingsIntoUI();
+      loadBank();
+      updateTotalsUI();
+
+      // Check for embedded standalone quiz or URL #quiz= token
+      let token = window.__EMBEDDED_QUIZ_TOKEN__ || "";
+      if (!token && window.location.hash.startsWith("#quiz=")) {
+        token = window.location.hash.slice(6);
+      }
+      if (!token) {
+        const qp = new URLSearchParams(window.location.search).get("quiz");
+        if (qp) token = qp;
+      }
+
+      if (token) {
+        try {
+          const ok = await enterStudentOnlyMode(token);
+          if (ok) return;
+        } catch (_) {}
+      }
+
+      // Teacher studio mode: restore last active exam
+      try {
+        const savedCur = localStorage.getItem("exam_current_v2");
+        if (savedCur) currentExam = JSON.parse(savedCur);
+      } catch (_) {}
+      renderBank();
     });
   </script>
 </body>
