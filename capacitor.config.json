@@ -1,0 +1,8 @@
+{
+  "appId": "com.jamal.examsmaker",
+  "appName": "صانع الامتحانات",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
