@@ -974,6 +974,50 @@
       display: block;
     }
 
+    #scoreFractionText {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .exam-group-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .exam-group-header {
+      padding: 13px 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, #ffffff 100%);
+      border-bottom: 1.5px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exam-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exam-group-title {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+
+    .exam-group-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card-soft);
+    }
+
     .nav-item.active {
       background: linear-gradient(180deg, var(--primary-2) 0%, var(--primary) 100%);
       color: #fff;
@@ -1086,7 +1130,7 @@
         <h1 class="hero-title" id="heroTitle">صانع الامتحانات برو 3D</h1>
         <p class="hero-sub" id="heroSub">تصميم • تفاعل • تصدير PDF وصور ورابط للطلاب</p>
       </div>
-      <div class="hero-pill" id="heroBadge">V3.0 PRO</div>
+      <div class="hero-pill" id="heroBadge">V4.0 PRO</div>
     </div>
 
     <!-- CORRUPTED STUDENT LINK ERROR CARD -->
@@ -1383,9 +1427,12 @@
         <div id="autoSubmitStatus" class="status"></div>
         <button type="button" class="btn btn-primary hidden" id="retryPendingSubmitBtn">🔁 إعادة إرسال النتيجة إلى سجل المعلم</button>
 
-        <button type="button" class="btn btn-success" id="sendScoreWhatsappBtn">📲 إرسال نتيجتي للمعلم عبر واتساب</button>
+        <div class="row-2">
+          <button type="button" class="btn btn-success" id="sendScoreWhatsappBtn">📲 إرسال عبر واتساب</button>
+          <button type="button" class="btn btn-secondary" id="copyScoreTextBtn">📋 نسخ النتيجة</button>
+        </div>
         <div id="hiddenReviewNotice" class="hint hidden" style="text-align:center; font-weight:700;">
-          📝 تم حفظ إجاباتك وإرسالها للمعلم — مراجعة الإجابات النموذجية متاحة لدى المعلم فقط.
+          🔒 الإجابات النموذجية مخفية لحماية نزاهة الاختبار ومتاحة لدى المعلم فقط.
         </div>
         <div class="row-2" id="resultActionsRow">
           <button type="button" class="btn btn-secondary" id="retryQuizBtn">🔄 إعادة المحاولة</button>
@@ -1451,7 +1498,7 @@
                 <span>🙈 إخفاء الإجابات النموذجية عن الطالب بعد التسليم (لمنع تصويرها وتسريبها للزملاء)</span>
               </label>
               <label class="opt-check-row">
-                <input type="checkbox" id="optShuffleExam" />
+                <input type="checkbox" id="optShuffleExam" checked />
                 <span>🔀 خلط ترتيب الأسئلة وخيارات الاختيار من متعدد لكل طالب</span>
               </label>
             </div>
@@ -2078,16 +2125,7 @@ function doGet(e) {
     async function encodePayloadForUrl(obj) {
       const jsonStr = JSON.stringify(obj);
       const rawBytes = new TextEncoder().encode(jsonStr);
-      if (typeof CompressionStream !== "undefined") {
-        try {
-          const cs = new CompressionStream("gzip");
-          const writer = cs.writable.getWriter();
-          writer.write(rawBytes);
-          writer.close();
-          const buf = await new Response(cs.readable).arrayBuffer();
-          return "z." + bytesToBase64Url(new Uint8Array(buf));
-        } catch (_) {}
-      }
+      // Use universal UTF-8 Base64URL ("p.") so ALL browsers & old phones decode instantly without DecompressionStream
       return "p." + bytesToBase64Url(rawBytes);
     }
 
@@ -2290,7 +2328,7 @@ function doGet(e) {
       const sShuf = safeLsGet("opt_shuffle_exam");
       if ($("optStrictLock")) $("optStrictLock").checked = (sLock === null ? true : sLock === "1");
       if ($("optHideReview")) $("optHideReview").checked = (sHide === null ? true : sHide === "1");
-      if ($("optShuffleExam")) $("optShuffleExam").checked = (sShuf === "1");
+      if ($("optShuffleExam")) $("optShuffleExam").checked = (sShuf === null ? true : sShuf === "1");
 
       applyTheme(safeLsGet("exam_ui_theme") || "amber");
     }
@@ -2750,8 +2788,15 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     });
 
     function saveCurrentExamLocal() {
-      if (currentExam) {
-        localStorage.setItem("exam_current_v2", JSON.stringify(currentExam));
+      if (!currentExam) return;
+      safeLsSet("exam_current_v2", JSON.stringify(currentExam));
+      // Auto-save into examBank so exams are never lost unless explicitly deleted
+      if (Array.isArray(currentExam.questions) && currentExam.questions.length > 0 && !isStudentOnlyMode) {
+        const copy = JSON.parse(JSON.stringify(currentExam));
+        const idx = examBank.findIndex(e => e && e.id === copy.id);
+        if (idx >= 0) examBank[idx] = copy;
+        else examBank.unshift(copy);
+        saveBank();
       }
     }
 
@@ -3446,12 +3491,23 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     }
 
     async function postSubmissionToWebhook(webhookUrl, payload) {
-      await fetch(webhookUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      const bodyStr = JSON.stringify(payload);
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        return true;
+      } catch (fetchErr) {
+        if (navigator.sendBeacon) {
+          const ok = navigator.sendBeacon(webhookUrl, new Blob([bodyStr], { type: "text/plain;charset=utf-8" }));
+          if (ok) return true;
+        }
+        throw fetchErr;
+      }
     }
 
     async function finishQuiz(isAutoTimeout) {
@@ -3567,9 +3623,10 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
           await postSubmissionToWebhook(cfg.webhookUrl, fullPayload);
           removePendingSubmission(fullPayload.verifyCode);
           showStatus($("autoSubmitStatus"), "✅ تم إرسال النتيجة وتفاصيل إجاباتك إلى سجل المعلم. احتفظ برمز التحقق أو صورة للشاشة احتياطاً.", "success");
-        } catch (_) {
+        } catch (err) {
           $("retryPendingSubmitBtn").classList.remove("hidden");
-          showStatus($("autoSubmitStatus"), "⚠️ تعذر الإرسال التلقائي (ربما انقطع الإنترنت). نتيجتك محفوظة — اضغط «إعادة إرسال النتيجة» أو أرسلها عبر واتساب.", "error");
+          const reason = (err && err.message) ? (" (" + err.message + ")") : "";
+          showStatus($("autoSubmitStatus"), "⚠️ تعذر الإرسال التلقائي" + reason + ". تأكد من الإنترنت وفتح الرابط في متصفح Chrome، أو اضغط «إرسال عبر واتساب» / «نسخ النتيجة».", "error");
         }
       }
       isFinishingQuiz = false;
@@ -3587,19 +3644,17 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         removePendingSubmission(payload.verifyCode);
         $("retryPendingSubmitBtn").classList.add("hidden");
         showStatus($("autoSubmitStatus"), "✅ تمت إعادة إرسال النتيجة بنجاح إلى سجل المعلم.", "success");
-      } catch (_) {
-        showStatus($("autoSubmitStatus"), "لا يزال الاتصال غير متاح — حاول لاحقاً أو استخدم زر واتساب بالأسفل.", "error");
+      } catch (err) {
+        const reason = (err && err.message) ? (" (" + err.message + ")") : "";
+        showStatus($("autoSubmitStatus"), "لا يزال الاتصال غير متاح" + reason + " — استخدم «إرسال عبر واتساب» أو «نسخ النتيجة» بالأسفل.", "error");
       } finally {
         $("retryPendingSubmitBtn").disabled = false;
       }
     });
 
-    $("sendScoreWhatsappBtn").addEventListener("click", async () => {
-      const s = quizState.finalSummary;
-      if (!s) return;
-      const cfg = studentLinkConfig || getIdentity();
+    function buildWhatsappResultText(s) {
       const vcInfo = parseVerifyCodeInfo(s.verifyCode);
-      const msg = [
+      return [
         `📋 نتيجة اختبار تفاعلي`,
         `الامتحان: ${s.examTitle}`,
         `الطالب: ${s.studentName}${s.studentClass ? " (" + s.studentClass + ")" : ""}`,
@@ -3607,14 +3662,45 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         `الزمن المستغرق: ${s.duration}`,
         `رمز التحقق: ${vcInfo.cleanCode}`
       ].join("\n");
+    }
 
-      if (cfg.whatsapp) {
-        window.location.href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
-      } else {
+    $("sendScoreWhatsappBtn").addEventListener("click", async () => {
+      const s = quizState.finalSummary;
+      if (!s) return;
+      const cfg = studentLinkConfig || getIdentity();
+      const msg = buildWhatsappResultText(s);
+      const waUrl = cfg.whatsapp
+        ? `https://api.whatsapp.com/send?phone=${encodeURIComponent(cfg.whatsapp)}&text=${encodeURIComponent(msg)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+
+      if (!cfg.whatsapp) {
         const shared = await shareTextNativeOrWeb("نتيجة الاختبار", msg, undefined);
-        if (!shared) {
-          window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-        }
+        if (shared) return;
+      }
+      const a = document.createElement("a");
+      a.href = waUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => document.body.removeChild(a), 300);
+    });
+
+    $("copyScoreTextBtn").addEventListener("click", async () => {
+      const s = quizState.finalSummary;
+      if (!s) return;
+      const msg = buildWhatsappResultText(s);
+      try {
+        await navigator.clipboard.writeText(msg);
+        showStatus($("autoSubmitStatus"), "✅ تم نسخ نتيجتك! الصقها الآن في محادثة المعلم على واتساب.", "success");
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showStatus($("autoSubmitStatus"), "✅ تم نسخ نتيجتك! الصقها في واتساب المعلم.", "success"); }
+        catch (__) { alert(msg); }
+        document.body.removeChild(ta);
       }
     });
 
@@ -3654,14 +3740,30 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       }
     });
 
+    let lastLeaveTs = 0;
+    function recordPageLeave() {
+      if (!isStrictStudentMode() || !isQuizActive) return;
+      const now = Date.now();
+      if (now - lastLeaveTs < 2500) return;
+      lastLeaveTs = now;
+      quizState.tabSwitches = (Number(quizState.tabSwitches) || 0) + 1;
+      saveActiveSession(activeExamKey);
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (!isStrictStudentMode() || !isQuizActive) return;
       if (document.hidden) {
-        quizState.tabSwitches = (Number(quizState.tabSwitches) || 0) + 1;
-        saveActiveSession(activeExamKey);
+        recordPageLeave();
       } else if (quizState.tabSwitches > 0) {
         showGuardToast(`⚠️ تم رصد مغادرة صفحة الاختبار (${quizState.tabSwitches} مرة). يُسجّل ذلك في تقرير المعلم.`);
       }
+    });
+
+    window.addEventListener("blur", () => {
+      if (!isStrictStudentMode() || !isQuizActive) return;
+      const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      recordPageLeave();
     });
 
     $("quizActiveCard").addEventListener("contextmenu", (e) => {
@@ -4402,72 +4504,116 @@ ${qHtml}
         return;
       }
 
-      filtered.forEach((r) => {
-        const pct = Number(r.percent) || 0;
-        const pillCls = pct >= 75 ? "pill-good" : (pct >= 60 ? "pill-mid" : "pill-low");
-        const detailsArr = Array.isArray(r.details) ? r.details : [];
-        const okCount = detailsArr.filter(d => d && d.ok).length;
+      // Group results by Exam Title
+      const groupsMap = new Map();
+      filtered.forEach(r => {
+        const title = String(r.examTitle || "اختبار غير مسمّى").trim();
+        if (!groupsMap.has(title)) groupsMap.set(title, []);
+        groupsMap.get(title).push(r);
+      });
 
-        const card = document.createElement("div");
-        card.className = "res-card" + (r.isDuplicate ? " dup-card" : "");
-        card.innerHTML = `
-          <div class="res-header">
-            <div style="flex:1; min-width:0;">
-              <div class="res-name">${escapeHtml(r.studentName || "بدون اسم")}</div>
-              <div class="res-meta">
-                ${escapeHtml(r.examTitle || "—")}${r.studentClass ? " • " + escapeHtml(r.studentClass) : ""}
-              </div>
+      const groupEntries = Array.from(groupsMap.entries());
+      groupEntries.forEach(([title, items], gIdx) => {
+        const uniqueItems = items.filter(x => !x.isDuplicate);
+        const dupItems = items.filter(x => x.isDuplicate);
+        const gAvg = uniqueItems.length
+          ? Math.round(uniqueItems.reduce((s, x) => s + (Number(x.percent) || 0), 0) / uniqueItems.length)
+          : 0;
+
+        const grpCard = document.createElement("div");
+        grpCard.className = "exam-group-card";
+        grpCard.innerHTML = `
+          <div class="exam-group-header">
+            <div class="exam-group-top">
+              <div class="exam-group-title">📁 ${escapeHtml(title)}</div>
+              <span class="badge badge-primary" data-toggle-ic>${gIdx === 0 ? "🔽 إخفاء" : "◀️ عرض"}</span>
             </div>
-            <div class="res-score-pill ${pillCls}">${escapeHtml(r.score)} / ${escapeHtml(r.totalMarks)} (${pct}%)</div>
+            <div class="badge-row">
+              <span class="badge badge-green">الطلاب (#1): ${uniqueItems.length}</span>
+              <span class="badge">المتوسط: ${gAvg}%</span>
+              ${dupItems.length ? `<span class="badge badge-red">مكرر: ${dupItems.length}</span>` : ""}
+            </div>
           </div>
-
-          <div class="badge-row">
-            ${r.isDuplicate
-              ? `<span class="badge badge-red">⚠️ محاولة مكررة #${r.attemptNum} (الأولى: ${escapeHtml(r.firstScoreText)})</span>`
-              : `<span class="badge badge-green">✅ معتمدة (المحاولة #1)</span>`}
-            ${r.tabSwitches > 0 ? `<span class="badge badge-amber">👁️ مغادرة الصفحة: ${r.tabSwitches}</span>` : ""}
-            <span class="badge">⏱️ ${escapeHtml(r.duration || "—")}</span>
-            <span class="badge">${escapeHtml(r.cleanCode || "—")}</span>
-          </div>
-
-          <div class="res-meta">التاريخ: ${escapeHtml(r.date || "—")}</div>
-
-          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-act="toggle-details">
-            📋 عرض كل الأسئلة والإجابات ${detailsArr.length ? `(${okCount}/${detailsArr.length} صح)` : ""}
-          </button>
-
-          <div class="res-details-box hidden"></div>
+          <div class="exam-group-body ${gIdx === 0 ? "" : "hidden"}"></div>
         `;
 
-        const detBox = card.querySelector(".res-details-box");
-        const detBtn = card.querySelector('[data-act="toggle-details"]');
-        detBtn.addEventListener("click", () => {
-          const isHidden = detBox.classList.contains("hidden");
-          if (isHidden && !detBox.dataset.built) {
-            if (detailsArr.length) {
-              detBox.innerHTML = detailsArr.map((item, qi) => `
-                <div class="res-q-item ${item && item.ok ? "q-ok" : "q-bad"}">
-                  <div style="font-weight:800;">
-                    س ${qi + 1}: ${item && item.ok ? "✅" : "❌"} (${escapeHtml(item.earned)}/${escapeHtml(item.max)}) — ${escapeHtml(item.q || "")}
-                  </div>
-                  <div style="margin-top:3px;"><strong>إجابة الطالب:</strong> ${escapeHtml(item.ans || "لم يُجب")}</div>
-                  <div style="color:#14532d;"><strong>الإجابة الصحيحة:</strong> ${escapeHtml(item.correct || "")}</div>
-                </div>
-              `).join("");
-            } else if (r.detailsText) {
-              detBox.innerHTML = `<div class="res-q-item" style="white-space:pre-wrap;">${escapeHtml(r.detailsText)}</div>`;
-            } else {
-              detBox.innerHTML = '<div class="hint">لم تُسجّل تفاصيل فردية لهذا التسليم (ربما من نسخة قديمة من التطبيق).</div>';
-            }
-            detBox.dataset.built = "1";
-          }
-          detBox.classList.toggle("hidden");
-          detBtn.textContent = detBox.classList.contains("hidden")
-            ? `📋 عرض كل الأسئلة والإجابات ${detailsArr.length ? `(${okCount}/${detailsArr.length} صح)` : ""}`
-            : "🔼 إخفاء تفاصيل الإجابات";
+        const grpBody = grpCard.querySelector(".exam-group-body");
+        const grpHdr = grpCard.querySelector(".exam-group-header");
+        const toggleIc = grpCard.querySelector("[data-toggle-ic]");
+        grpHdr.addEventListener("click", () => {
+          grpBody.classList.toggle("hidden");
+          toggleIc.textContent = grpBody.classList.contains("hidden") ? "◀️ عرض" : "🔽 إخفاء";
         });
 
-        box.appendChild(card);
+        items.forEach((r) => {
+          const pct = Number(r.percent) || 0;
+          const pillCls = pct >= 75 ? "pill-good" : (pct >= 60 ? "pill-mid" : "pill-low");
+          const detailsArr = Array.isArray(r.details) ? r.details : [];
+          const okCount = detailsArr.filter(d => d && d.ok).length;
+
+          const card = document.createElement("div");
+          card.className = "res-card" + (r.isDuplicate ? " dup-card" : "");
+          card.innerHTML = `
+            <div class="res-header">
+              <div style="flex:1; min-width:0;">
+                <div class="res-name">${escapeHtml(r.studentName || "بدون اسم")}</div>
+                <div class="res-meta">
+                  ${r.studentClass ? escapeHtml(r.studentClass) + " • " : ""}${escapeHtml(r.date || "—")}
+                </div>
+              </div>
+              <div class="res-score-pill ${pillCls}" style="direction:ltr; unicode-bidi:isolate;">${escapeHtml(r.score)} / ${escapeHtml(r.totalMarks)} (${pct}%)</div>
+            </div>
+
+            <div class="badge-row">
+              ${r.isDuplicate
+                ? `<span class="badge badge-red">⚠️ مكررة #${r.attemptNum} (الأولى: ${escapeHtml(r.firstScoreText)})</span>`
+                : `<span class="badge badge-green">✅ معتمدة (#1)</span>`}
+              ${r.tabSwitches > 0
+                ? `<span class="badge badge-amber">⚠️ غادر الصفحة: ${r.tabSwitches}</span>`
+                : `<span class="badge badge-green">🛡️ نزيه</span>`}
+              <span class="badge">⏱️ ${escapeHtml(r.duration || "—")}</span>
+              <span class="badge">${escapeHtml(r.cleanCode || "—")}</span>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-act="toggle-details">
+              📋 عرض كل الأسئلة والإجابات ${detailsArr.length ? `(${okCount}/${detailsArr.length} صح)` : ""}
+            </button>
+
+            <div class="res-details-box hidden"></div>
+          `;
+
+          const detBox = card.querySelector(".res-details-box");
+          const detBtn = card.querySelector('[data-act="toggle-details"]');
+          detBtn.addEventListener("click", () => {
+            const isHidden = detBox.classList.contains("hidden");
+            if (isHidden && !detBox.dataset.built) {
+              if (detailsArr.length) {
+                detBox.innerHTML = detailsArr.map((item, qi) => `
+                  <div class="res-q-item ${item && item.ok ? "q-ok" : "q-bad"}">
+                    <div style="font-weight:800;">
+                      س ${qi + 1}: ${item && item.ok ? "✅" : "❌"} (${escapeHtml(item.earned)}/${escapeHtml(item.max)}) — ${escapeHtml(item.q || "")}
+                    </div>
+                    <div style="margin-top:3px;"><strong>إجابة الطالب:</strong> ${escapeHtml(item.ans || "لم يُجب")}</div>
+                    <div style="color:#14532d;"><strong>الإجابة الصحيحة:</strong> ${escapeHtml(item.correct || "")}</div>
+                  </div>
+                `).join("");
+              } else if (r.detailsText) {
+                detBox.innerHTML = `<div class="res-q-item" style="white-space:pre-wrap;">${escapeHtml(r.detailsText)}</div>`;
+              } else {
+                detBox.innerHTML = '<div class="hint">لم تُسجّل تفاصيل فردية لهذا التسليم.</div>';
+              }
+              detBox.dataset.built = "1";
+            }
+            detBox.classList.toggle("hidden");
+            detBtn.textContent = detBox.classList.contains("hidden")
+              ? `📋 عرض كل الأسئلة والإجابات ${detailsArr.length ? `(${okCount}/${detailsArr.length} صح)` : ""}`
+              : "🔼 إخفاء تفاصيل الإجابات";
+          });
+
+          grpBody.appendChild(card);
+        });
+
+        box.appendChild(grpCard);
       });
     }
 
