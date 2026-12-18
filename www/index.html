@@ -23,7 +23,6 @@
       --danger-shadow: #991b1b;
       --success: #15803d;
       --success-shadow: #14532d;
-      --info: #1d4ed8;
       --clay-shadow: 0 10px 24px -6px rgba(120, 50, 4, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
       --btn-shadow: 0 5px 0 var(--primary-shadow), 0 10px 18px rgba(138, 58, 4, 0.22);
       --radius: 20px;
@@ -104,7 +103,7 @@
     }
 
     body {
-      padding: max(18px, env(safe-area-inset-top)) 12px max(96px, calc(84px + env(safe-area-inset-bottom))) 12px;
+      padding: max(22px, env(safe-area-inset-top)) 12px max(98px, calc(86px + env(safe-area-inset-bottom))) 12px;
     }
 
     body.student-only {
@@ -119,7 +118,6 @@
       gap: 14px;
     }
 
-    /* 3D Hero Header */
     .hero-bar {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-2) 100%);
       color: #fff;
@@ -150,7 +148,6 @@
       margin: 0;
       font-size: 1.18rem;
       font-weight: 800;
-      letter-spacing: -0.2px;
     }
 
     .hero-sub {
@@ -170,12 +167,11 @@
       backdrop-filter: blur(6px);
     }
 
-    /* 3D Page Container & Transitions */
     .page-view {
       display: none;
       flex-direction: column;
       gap: 14px;
-      animation: pagePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pagePop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .page-view.active {
@@ -187,7 +183,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* 3D Clay Cards */
     .card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -276,7 +271,6 @@
       margin-top: 3px;
     }
 
-    /* 3D Tactile Push Buttons */
     .btn {
       width: 100%;
       padding: 12px 14px;
@@ -289,7 +283,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+      transition: transform 0.12s, box-shadow 0.12s;
       user-select: none;
     }
 
@@ -360,7 +354,6 @@
       flex-wrap: wrap;
     }
 
-    /* Interactive 3D Preset Chips */
     .chip-group {
       display: flex;
       flex-wrap: wrap;
@@ -433,7 +426,6 @@
       margin-top: 2px;
     }
 
-    /* 3D Steppers for Counts & Marks */
     .stepper-row {
       display: flex;
       align-items: center;
@@ -493,7 +485,6 @@
       font-size: 0.86rem !important;
     }
 
-    /* Upload Dropzone */
     .upload-zone {
       border: 2px dashed var(--accent-border);
       background: linear-gradient(180deg, var(--card-soft), var(--accent));
@@ -565,7 +556,6 @@
     .status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; }
     .status.success { display: block; background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; }
 
-    /* Editor Question Cards */
     .q-card {
       background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
       border: 1.5px solid var(--border);
@@ -617,7 +607,6 @@
       color: #14532d;
     }
 
-    /* Interactive 3D Quiz Player */
     .progress-track {
       width: 100%;
       height: 12px;
@@ -691,7 +680,6 @@
       box-shadow: 0 4px 0 #991b1b;
     }
 
-    /* Celebration Score Ring */
     .score-ring {
       width: 132px;
       height: 132px;
@@ -731,7 +719,6 @@
       color: var(--muted);
     }
 
-    /* Export Grid */
     .export-card {
       padding: 13px;
       border-radius: 16px;
@@ -762,14 +749,13 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
-    /* Fixed 3D Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       padding: 8px 10px max(10px, env(safe-area-inset-bottom)) 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       backdrop-filter: blur(14px);
       border-top: 1.5px solid var(--border);
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
@@ -812,7 +798,6 @@
       transform: translateY(-3px);
     }
 
-    /* Theme Swatches */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -845,7 +830,6 @@
       box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
-    /* Bank Item */
     .bank-item {
       padding: 11px;
       border-radius: 13px;
@@ -914,24 +898,20 @@
   <canvas id="confettiCanvas"></canvas>
 
   <div class="app-shell">
-    <!-- Top 3D Hero Header -->
     <div class="hero-bar" id="heroBar">
       <div>
         <h1 class="hero-title" id="heroTitle">صانع الامتحانات برو 3D</h1>
         <p class="hero-sub" id="heroSub">تصميم • تفاعل • تصدير PDF وصور ورابط للطلاب</p>
       </div>
-      <div class="hero-pill" id="heroBadge">V2.0 PRO</div>
+      <div class="hero-pill" id="heroBadge">V2.1 FINAL</div>
     </div>
 
-    <!-- ===================================================== -->
-    <!-- PAGE 1: AI GENERATOR (المصنع الذكي - بدون كتابة)      -->
-    <!-- ===================================================== -->
+    <!-- PAGE 1: FACTORY -->
     <section class="page-view active" id="page-factory">
-      <!-- 1. رفع المادة -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">📄</span>1. رفع المادة (صور أو PDF)</h2>
-          <button class="btn btn-secondary btn-sm" id="clearFilesBtn">مسح الكل</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearFilesBtn">مسح الكل</button>
         </div>
 
         <label class="upload-zone" for="fileInput">
@@ -943,7 +923,6 @@
         <div id="fileList" class="file-list"></div>
       </div>
 
-      <!-- 2. قوالب جاهزة بضغطة زر -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">⚡</span>2. قوالب جاهزة بضغطة زر (بدون كتابة)</h2>
@@ -987,7 +966,6 @@
         </div>
       </div>
 
-      <!-- 3. تخصيص العدد والدرجات باللمس -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🎛️</span>3. ضبط العدد والدرجات باللمس</h2>
@@ -1040,7 +1018,6 @@
         <div class="summary-banner" id="totalsBox">الإجمالي: 5 أسئلة | المجموع الكلي: 10 درجات</div>
       </div>
 
-      <!-- 4. برومبتات وتوجيهات جاهزة -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">✨</span>4. برومبتات جاهزة (اختر باللمس)</h2>
@@ -1069,14 +1046,12 @@
         </div>
 
         <div class="loader-bar" id="genLoader"></div>
-        <button class="btn btn-primary" id="generateBtn">🚀 توليد النموذج الامتحاني الذكي</button>
+        <button type="button" class="btn btn-primary" id="generateBtn">🚀 توليد النموذج الامتحاني الذكي</button>
         <div id="genStatus" class="status"></div>
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- PAGE 2: EDITOR & EXAM BANK (المحرر وبنك النماذج)      -->
-    <!-- ===================================================== -->
+    <!-- PAGE 2: EDITOR & BANK -->
     <section class="page-view" id="page-editor">
       <div class="card">
         <div class="card-header">
@@ -1094,12 +1069,12 @@
             <input type="text" id="editExamTitle" />
           </div>
           <div class="row-2">
-            <button class="btn btn-success btn-sm" style="width:100%;" id="saveToBankBtn">💾 حفظ في بنك النماذج</button>
-            <button class="btn btn-secondary btn-sm" style="width:100%;" id="addManualQBtn">➕ إضافة سؤال يدوي</button>
+            <button type="button" class="btn btn-success btn-sm" style="width:100%;" id="saveToBankBtn">💾 حفظ في بنك النماذج</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="addManualQBtn">➕ إضافة سؤال يدوي</button>
           </div>
           <div class="row-2">
-            <button class="btn btn-primary btn-sm" style="width:100%;" id="goQuizFromEditorBtn">🎮 جرّب الاختبار الآن</button>
-            <button class="btn btn-secondary btn-sm" style="width:100%;" id="goExportFromEditorBtn">📤 تصدير ورابط الطلاب</button>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" id="goQuizFromEditorBtn">🎮 جرّب الاختبار الآن</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="goExportFromEditorBtn">📤 تصدير ورابط الطلاب</button>
           </div>
           <div id="editorStatus" class="status"></div>
         </div>
@@ -1107,7 +1082,6 @@
         <div id="editorQuestionsList" class="file-list"></div>
       </div>
 
-      <!-- بنك النماذج المحفوظة -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">📚</span>بنك النماذج المحفوظة</h2>
@@ -1117,11 +1091,8 @@
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- PAGE 3: LIVE 3D INTERACTIVE QUIZ (الاختبار التفاعلي)   -->
-    <!-- ===================================================== -->
+    <!-- PAGE 3: LIVE 3D INTERACTIVE QUIZ -->
     <section class="page-view" id="page-quiz">
-      <!-- شاشة بدء الاختبار -->
       <div class="card" id="quizStartCard">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🎮</span>الاختبار التفاعلي الفوري</h2>
@@ -1153,11 +1124,10 @@
             </div>
           </div>
 
-          <button class="btn btn-primary" id="startQuizBtn">▶️ ابدأ الاختبار الآن</button>
+          <button type="button" class="btn btn-primary" id="startQuizBtn">▶️ ابدأ الاختبار الآن</button>
         </div>
       </div>
 
-      <!-- شاشة السؤال النشط -->
       <div class="card hidden" id="quizActiveCard">
         <div class="row-flex" style="justify-content:space-between;">
           <span class="badge badge-primary" id="quizStepLabel">السؤال 1 من 5</span>
@@ -1176,18 +1146,17 @@
 
         <div id="quizTextAnswerArea" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
           <textarea id="quizTextAnswerInput" placeholder="اكتب إجابتك هنا..."></textarea>
-          <button class="btn btn-primary" id="submitTextAnswerBtn">تأكيد الإجابة</button>
+          <button type="button" class="btn btn-primary" id="submitTextAnswerBtn">تأكيد الإجابة</button>
         </div>
 
         <div id="quizInstantFeedback" class="status"></div>
 
         <div class="row-2">
-          <button class="btn btn-secondary" id="quizPrevBtn">السابق</button>
-          <button class="btn btn-primary" id="quizNextBtn">السؤال التالي ⬅️</button>
+          <button type="button" class="btn btn-secondary" id="quizPrevBtn">السابق</button>
+          <button type="button" class="btn btn-primary" id="quizNextBtn">السؤال التالي ⬅️</button>
         </div>
       </div>
 
-      <!-- شاشة النتيجة والرسالة التشجيعية -->
       <div class="card hidden" id="quizResultCard">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🏆</span>النتيجة النهائية</h2>
@@ -1209,19 +1178,17 @@
 
         <div id="autoSubmitStatus" class="status"></div>
 
-        <button class="btn btn-success" id="sendScoreWhatsappBtn">📲 إرسال نتيجتي للمعلم عبر واتساب</button>
+        <button type="button" class="btn btn-success" id="sendScoreWhatsappBtn">📲 إرسال نتيجتي للمعلم عبر واتساب</button>
         <div class="row-2">
-          <button class="btn btn-secondary" id="retryQuizBtn">🔄 إعادة المحاولة</button>
-          <button class="btn btn-primary" id="toggleReviewMistakesBtn">📋 مراجعة الإجابات</button>
+          <button type="button" class="btn btn-secondary" id="retryQuizBtn">🔄 إعادة المحاولة</button>
+          <button type="button" class="btn btn-primary" id="toggleReviewMistakesBtn">📋 مراجعة الإجابات</button>
         </div>
 
         <div id="quizReviewList" class="file-list hidden"></div>
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- PAGE 4: ALL-FORMAT EXPORTS & STUDENT LINK (التصدير)   -->
-    <!-- ===================================================== -->
+    <!-- PAGE 4: ALL-FORMAT EXPORTS & STUDENT LINK -->
     <section class="page-view" id="page-export">
       <div class="card">
         <div class="card-header">
@@ -1235,64 +1202,57 @@
         <div id="exportHub" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
           <div id="exportStatus" class="status"></div>
 
-          <!-- 1. PDF A4 -->
           <div class="export-card">
-            <div class="export-title">📄 ملفات PDF جاهزة للطباعة (مقاس A4 عربي 100% أوفلاين)</div>
+            <div class="export-title">📄 ملفات PDF جاهزة للطباعة (مقاس A4 عربي أوفلاين)</div>
             <div class="hint">تصميم رسمي بخط عربي سليم تماماً بلا تقطّع حروف، يشمل الترويسة وإطار الصفحة وترقيمها.</div>
             <div class="row-2">
-              <button class="btn btn-primary" id="exportStudentPdfBtn">PDF نسخة الطالب</button>
-              <button class="btn btn-secondary" id="exportTeacherPdfBtn">PDF سلم التصحيح</button>
+              <button type="button" class="btn btn-primary" id="exportStudentPdfBtn">PDF نسخة الطالب</button>
+              <button type="button" class="btn btn-secondary" id="exportTeacherPdfBtn">PDF سلم التصحيح</button>
             </div>
           </div>
 
-          <!-- 2. High-Res PNG Images -->
           <div class="export-card">
             <div class="export-title">🖼️ صور عالية الدقة (PNG — للمجموعات والطباعة السريعة)</div>
             <div class="hint">يحوّل كل صفحة A4 إلى صورة واضحة جاهزة للمشاركة مباشرة على واتساب وتلغرام.</div>
             <div class="row-2">
-              <button class="btn btn-primary" id="exportStudentPngBtn">صور نسخة الطالب</button>
-              <button class="btn btn-secondary" id="exportTeacherPngBtn">صور سلم التصحيح</button>
+              <button type="button" class="btn btn-primary" id="exportStudentPngBtn">صور نسخة الطالب</button>
+              <button type="button" class="btn btn-secondary" id="exportTeacherPngBtn">صور سلم التصحيح</button>
             </div>
             <div id="pngPreviewGallery" class="preview-gallery"></div>
           </div>
 
-          <!-- 3. Word & Printable HTML -->
           <div class="export-card">
             <div class="export-title">📝 ملف وورد Word قابل للتعديل</div>
             <div class="hint">يفتح في Microsoft Word وWPS للتعديل اليدوي أو الطباعة المكتبية.</div>
-            <button class="btn btn-secondary" id="exportWordBtn">تصدير ملف Word (.doc)</button>
+            <button type="button" class="btn btn-secondary" id="exportWordBtn">تصدير ملف Word (.doc)</button>
           </div>
 
-          <!-- 4. Student Interactive Link & Standalone File -->
           <div class="export-card" style="border-color: var(--accent-border); background: linear-gradient(180deg, #fffdf7, var(--accent));">
-            <div class="export-title">🌐 إرسال الاختبار للطلاب واستقبال علاماتهم</div>
+            <div class="export-title">🌐 رابط الطلاب التفاعلي (GitHub Pages) + ملف أوفلاين</div>
             <div class="hint">
-              <strong>الطريقة 1 (فورية 100% بلا إعدادات):</strong> أرسل ملف الاختبار التفاعلي (.html) لمجموعة الطلاب؛ يفتحه الطالب في متصفحه، يحل الأسئلة، يعرف علامته، ويضغط زراً واحداً ليرسل نتيجته لك على واتساب (وتُحفظ تلقائياً في Google Sheets إن ربطته).
-            </div>
-            <button class="btn btn-success" id="exportInteractiveHtmlBtn">📲 تصدير ملف الاختبار التفاعلي للطلاب (.html)</button>
-
-            <div class="hint" style="margin-top:6px;">
-              <strong>الطريقة 2 (رابط ويب مباشر عبر GitHub Pages):</strong> إذا أدخلت رابط صفحتك في «الإعدادات»، أنشئ رابطاً مباشراً يفتحه الطالب في متصفحه فوراً.
+              <strong>الطريقة 1 (رابط ويب مباشر للمجموعات):</strong> اضغط «توليد رابط للطلاب» وأرسله لمجموعة واتساب؛ يفتحه الطالب بالمتصفح في وضع الطالب فقط، يحل الأسئلة، يعرف علامته، ويرسلها لك.
             </div>
             <div class="row-2">
-              <button class="btn btn-primary" id="buildStudentLinkBtn">🔗 توليد رابط للطلاب</button>
-              <button class="btn btn-secondary" id="shareStudentLinkWaBtn">📤 إرسال الرابط واتساب</button>
+              <button type="button" class="btn btn-primary" id="buildStudentLinkBtn">🔗 توليد رابط للطلاب</button>
+              <button type="button" class="btn btn-success" id="shareStudentLinkWaBtn">📲 مشاركة الرابط للمجموعات</button>
             </div>
             <input type="text" id="generatedStudentLink" class="hidden" readonly style="direction:ltr; font-size:0.78rem;" />
             <div class="row-2 hidden" id="linkActionRow">
-              <button class="btn btn-secondary btn-sm" style="width:100%;" id="copyStudentLinkBtn">📋 نسخ الرابط</button>
-              <button class="btn btn-secondary btn-sm" style="width:100%;" id="previewStudentModeBtn">👁️ معاينة كطالب</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="copyStudentLinkBtn">📋 نسخ الرابط</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="previewStudentModeBtn">👁️ معاينة كطالب</button>
             </div>
+
+            <div class="hint" style="margin-top:6px;">
+              <strong>الطريقة 2 (ملف تفاعلي يعمل بدون إنترنت):</strong> تصدير ملف HTML نظيف ومشفّر لا يحتوي على أي بيانات خاصة بك، يفتحه الطالب بالمتصفح مباشرة.
+            </div>
+            <button type="button" class="btn btn-secondary" id="exportInteractiveHtmlBtn">📦 تصدير ملف اختبار تفاعلي مستقل (.html)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- PAGE 5: SETTINGS, IDENTITY, THEMES & GRADEBOOK        -->
-    <!-- ===================================================== -->
+    <!-- PAGE 5: SETTINGS, IDENTITY, THEMES & GRADEBOOK -->
     <section class="page-view" id="page-settings">
-      <!-- 1. الاتصال بالذكاء الاصطناعي -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🔑</span>1. مفتاح Gemini API والنموذج</h2>
@@ -1316,16 +1276,15 @@
         </div>
 
         <div class="row-2">
-          <button class="btn btn-primary" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
-          <button class="btn btn-secondary" id="testApiBtn">📡 اختبار الاتصال</button>
+          <button type="button" class="btn btn-primary" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
+          <button type="button" class="btn btn-secondary" id="testApiBtn">📡 اختبار الاتصال</button>
         </div>
         <div id="settingsStatus" class="status"></div>
       </div>
 
-      <!-- 2. هوية المعلم وترويسة الورقة واستقبال العلامات -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="icon-3d">🏫</span>2. هوية الورقة واستقبال علامات الطلاب</h2>
+          <h2 class="card-title"><span class="icon-3d">🏫</span>2. هوية الورقة ورابط الطلاب واستقبال العلامات</h2>
         </div>
 
         <div class="row-2">
@@ -1358,17 +1317,17 @@
 
         <div>
           <label for="cfgPagesUrl">رابط GitHub Pages الخاص بالتطبيق (لتوليد روابط الطلاب)</label>
-          <input type="url" id="cfgPagesUrl" placeholder="https://username.github.io/exams-maker-app/" style="direction:ltr; text-align:left;" />
-          <div class="hint">اختياري: فعّل GitHub Pages من إعدادات المستودع (Settings > Pages) والصق الرابط هنا.</div>
+          <input type="url" id="cfgPagesUrl" placeholder="https://jamalkatrib88-source.github.io/exams-maker-app/" style="direction:ltr; text-align:left;" />
+          <div class="hint">الصق هنا رابط GitHub Pages الذي فعّلته للتو ثم اضغط «حفظ الهوية وروابط الاستقبال».</div>
         </div>
 
         <div>
           <label for="cfgWebhookUrl">رابط سجل العلامات التلقائي — Google Sheets Webhook (اختياري)</label>
           <input type="url" id="cfgWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" style="direction:ltr; text-align:left;" />
-          <div class="hint">إذا أردت أن تتجمع علامات كل الطلاب تلقائياً في جدول Google Sheets مجاني دون تدخل منك، انسخ الكود أدناه في Google Apps Script والصق رابط النشر هنا.</div>
+          <div class="hint">لتجميع علامات كل الطلاب تلقائياً في جدول Google Sheets مجاني، انسخ الكود أدناه في Google Apps Script والصق رابط النشر هنا.</div>
         </div>
 
-        <button class="btn btn-secondary btn-sm" id="toggleScriptGuideBtn">📜 إظهار / نسخ كود Google Sheets المجاني</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleScriptGuideBtn">📜 إظهار / نسخ كود Google Sheets المجاني</button>
         <div id="scriptGuideBox" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
           <div class="code-box" id="appsScriptCode">function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -1379,14 +1338,13 @@
   sheet.appendRow([new Date(), d.studentName, d.studentClass, d.examTitle, d.score, d.totalMarks, d.percent, d.duration, d.verifyCode]);
   return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
 }</div>
-          <button class="btn btn-secondary btn-sm" id="copyAppsScriptBtn">📋 نسخ كود Google Apps Script</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyAppsScriptBtn">📋 نسخ كود Google Apps Script</button>
         </div>
 
-        <button class="btn btn-primary" id="saveIdentityBtn">💾 حفظ الهوية وروابط الاستقبال</button>
+        <button type="button" class="btn btn-primary" id="saveIdentityBtn">💾 حفظ الهوية وروابط الاستقبال</button>
         <div id="identityStatus" class="status"></div>
       </div>
 
-      <!-- 3. الثيمات ثلاثية الأبعاد -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🎨</span>3. ثيمات التصميم ثلاثية الأبعاد</h2>
@@ -1411,13 +1369,12 @@
         </div>
       </div>
 
-      <!-- 4. النسخ الاحتياطي -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="icon-3d">🗄️</span>4. النسخ الاحتياطي لبنك النماذج</h2>
         </div>
         <div class="row-2">
-          <button class="btn btn-secondary" id="backupBankBtn">⬇️ تصدير نسخة احتياطية</button>
+          <button type="button" class="btn btn-secondary" id="backupBankBtn">⬇️ تصدير نسخة احتياطية</button>
           <label class="btn btn-secondary" for="restoreBankInput" style="margin:0;">
             ⬆️ استعادة نسخة
             <input type="file" id="restoreBankInput" accept="application/json" class="hidden" />
@@ -1428,7 +1385,6 @@
     </section>
   </div>
 
-  <!-- Fixed 3D Bottom Navigation Bar -->
   <nav class="bottom-nav" id="bottomNav">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-item active" data-page="factory">
@@ -1456,10 +1412,10 @@
     const PAGES = ["factory", "editor", "quiz", "export", "settings"];
     let currentPageIndex = 0;
     let isStudentOnlyMode = false;
-    let studentLinkConfig = null; // { whatsapp, webhookUrl, school, teacher, duration }
+    let studentLinkConfig = null;
 
-    const uploadedFiles = []; // { name, mimeType, base64, sizeBytes }
-    let currentExam = null;   // { id, examTitle, stage, createdAt, questions: [...] }
+    const uploadedFiles = [];
+    let currentExam = null;
     let examBank = [];
     let editingIndex = -1;
 
@@ -1472,16 +1428,16 @@
       final: { mcq: 10, mcqM: 4, tf: 4, tfM: 3, fill: 3, fillM: 6, essay: 3, essayM: 10 }
     };
 
-    // Quiz player state
     let quizState = {
-      mode: "instant", // instant | exam
+      mode: "instant",
       idx: 0,
-      answers: {},     // { qIndex: { userAnswer, isCorrect, marksEarned, locked } }
+      answers: {},
       startedAt: 0,
       timerId: null,
       studentName: "",
       studentClass: "",
-      verifyCode: ""
+      verifyCode: "",
+      finalSummary: null
     };
 
     /* ============================================================
@@ -1553,7 +1509,7 @@
     }
 
     /* ============================================================
-       UTF-8 SAFE BASE64URL + OPTIONAL GZIP FOR STUDENT LINKS
+       UTF-8 SAFE BASE64URL + GZIP COMPRESSION FOR STUDENT LINKS
     ============================================================ */
     function bytesToBase64Url(bytes) {
       let bin = "";
@@ -1603,7 +1559,7 @@
     }
 
     /* ============================================================
-       UNIVERSAL SAVE / SHARE (CAPACITOR ANDROID + WEB BROWSER)
+       NATIVE ANDROID SHARE & SAVE (CAPACITOR 8 + WEB FALLBACK)
     ============================================================ */
     function uint8ToBase64(bytes) {
       let bin = "";
@@ -1618,13 +1574,35 @@
       return uint8ToBase64(new TextEncoder().encode(str));
     }
 
+    function isNativeCapacitor() {
+      const cap = window.Capacitor;
+      return !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+    }
+
+    async function shareTextNativeOrWeb(title, text, url) {
+      const cap = window.Capacitor;
+      const sharePlugin = cap && cap.Plugins && cap.Plugins.Share;
+      if (isNativeCapacitor() && sharePlugin) {
+        try {
+          await sharePlugin.share({ title, text, url, dialogTitle: title });
+          return true;
+        } catch (_) {}
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
     async function saveOrShareFile(filename, base64Data, mimeType, shareTitle) {
       const cap = window.Capacitor;
-      const isNative = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
       const fsPlugin = cap && cap.Plugins && cap.Plugins.Filesystem;
       const sharePlugin = cap && cap.Plugins && cap.Plugins.Share;
 
-      if (isNative && fsPlugin && sharePlugin) {
+      if (isNativeCapacitor() && fsPlugin && sharePlugin) {
         const safePath = "share/" + filename.replace(/[^\w\u0600-\u06FF.\-_]/g, "_");
         const res = await fsPlugin.writeFile({
           path: safePath,
@@ -1632,15 +1610,22 @@
           directory: "CACHE",
           recursive: true
         });
-        await sharePlugin.share({
-          title: shareTitle || filename,
-          dialogTitle: shareTitle || "حفظ أو مشاركة الملف",
-          files: [res.uri]
-        });
+        try {
+          await sharePlugin.share({
+            title: shareTitle || filename,
+            dialogTitle: shareTitle || "حفظ أو مشاركة الملف",
+            files: [res.uri]
+          });
+        } catch (_) {
+          await sharePlugin.share({
+            title: shareTitle || filename,
+            dialogTitle: shareTitle || "حفظ أو مشاركة الملف",
+            url: res.uri
+          });
+        }
         return "native";
       }
 
-      // Web browser fallback: direct download
       const bin = atob(base64Data);
       const arr = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -1685,7 +1670,6 @@
       btn.addEventListener("click", () => navigateTo(btn.dataset.page));
     });
 
-    // Swipe navigation (RTL natural: swipe left = next tab? We support intuitive swipe)
     let touchStartX = 0, touchStartY = 0;
     document.addEventListener("touchstart", (e) => {
       if (isStudentOnlyMode || e.touches.length !== 1) return;
@@ -1695,8 +1679,10 @@
 
     document.addEventListener("touchend", (e) => {
       if (isStudentOnlyMode || !e.changedTouches.length) return;
-      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      const target = e.target;
+      const tag = (target && target.tagName || "").toLowerCase();
       if (["input", "textarea", "select", "button"].includes(tag)) return;
+      if (target && target.closest && target.closest(".code-box")) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 75 && Math.abs(dy) < 55) {
@@ -1709,7 +1695,7 @@
     }, { passive: true });
 
     /* ============================================================
-       THEMES & SETTINGS INITIALIZATION
+       THEMES & SETTINGS
     ============================================================ */
     function applyTheme(themeName) {
       const valid = ["amber", "emerald", "sapphire", "coral", "slate"];
@@ -1814,7 +1800,7 @@
     });
 
     /* ============================================================
-       PAGE 1: FACTORY CONTROLS (BLUEPRINTS, CHIPS, STEPPERS, FILES)
+       PAGE 1: FACTORY CONTROLS
     ============================================================ */
     function updateTotalsUI() {
       $("mcqCountVal").textContent = counts.mcq;
@@ -1863,7 +1849,6 @@
       $(id).addEventListener("input", updateTotalsUI);
     });
 
-    // Single-select chip groups (stage, diff)
     function setupSingleChips(containerId) {
       const box = $(containerId);
       box.querySelectorAll(".chip").forEach(ch => {
@@ -1877,7 +1862,6 @@
     setupSingleChips("diffChips");
     setupSingleChips("quizModeChips");
 
-    // Multi-select prompt chips
     $("promptChips").querySelectorAll(".chip").forEach(ch => {
       ch.addEventListener("click", () => ch.classList.toggle("selected"));
     });
@@ -1993,7 +1977,6 @@
         try { return JSON.parse(sanitized); } catch (_) {}
       }
 
-      // Attempt partial array recovery if output was truncated near end
       if (firstBrace !== -1) {
         const partial = cleaned.slice(firstBrace).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, " ");
         const lastObjEnd = partial.lastIndexOf("}");
@@ -2054,12 +2037,13 @@
         throw new Error("يرجى إدخال مفتاح Gemini API وحفظه في تبويب «الإعدادات» أولاً.");
       }
       const primary = localStorage.getItem("exam_gemini_model") || $("modelSelect").value || "gemini-3.8-flash";
-      const fallback = primary === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash";
+      const others = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"].filter(m => m !== primary);
 
       const plan = [
         { model: primary, thinkingLow: true },
         { model: primary, thinkingLow: false },
-        { model: fallback, thinkingLow: false }
+        { model: others[0], thinkingLow: false },
+        { model: others[1], thinkingLow: false }
       ];
 
       let lastErr = null;
@@ -2074,7 +2058,6 @@
         } catch (err) {
           lastErr = err;
           if (i === 0 && !(err.httpStatus === 400 && /thinking/i.test(err.message))) {
-            // Skip duplicate same-model retry if error wasn't thinkingConfig
             i = 1;
           }
         }
@@ -2172,7 +2155,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
 
         saveCurrentExamLocal();
         showStatus($("genStatus"), `تم توليد ${currentExam.questions.length} أسئلة بنجاح (${modelUsed}). جارٍ فتح المحرر...`, "success");
-        setTimeout(() => navigateTo("editor"), 550);
+        setTimeout(() => navigateTo("editor"), 500);
       } catch (err) {
         showStatus($("genStatus"), "خطأ: " + err.message, "error");
       } finally {
@@ -2201,7 +2184,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     }
 
     /* ============================================================
-       PAGE 2: INTERACTIVE EDITOR + AI SINGLE-QUESTION REPLACE + BANK
+       PAGE 2: EDITOR & BANK
     ============================================================ */
     function renderEditor() {
       renderBank();
@@ -2446,7 +2429,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     }
 
     /* ============================================================
-       PAGE 3: LIVE 3D INTERACTIVE QUIZ ENGINE + CONFETTI + SCORE RETURN
+       PAGE 3: LIVE 3D INTERACTIVE QUIZ
     ============================================================ */
     function refreshQuizStartScreen() {
       stopQuizTimer();
@@ -2489,14 +2472,15 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       }
 
       quizState = {
-        mode: $("quizModeChips").querySelector(".chip.selected")?.dataset.qmode || "instant",
+        mode: isStudentOnlyMode ? "instant" : ($("quizModeChips").querySelector(".chip.selected")?.dataset.qmode || "instant"),
         idx: 0,
         answers: {},
         startedAt: Date.now(),
         timerId: null,
         studentName: name || "طالب",
         studentClass: $("studentClassInput").value.trim(),
-        verifyCode: "EX-" + Math.random().toString(36).substring(2, 7).toUpperCase()
+        verifyCode: "EX-" + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        finalSummary: null
       };
 
       $("quizStartCard").classList.add("hidden");
@@ -2612,7 +2596,6 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
                     normalizeArabic(q.correctAnswer).includes(normalizeArabic(val));
         earned = isCorrect ? (Number(q.marks) || 0) : 0;
       } else {
-        // Essay: award proportional credit by keyword overlap
         const kw = normalizeArabic(q.correctAnswer).split(" ").filter(w => w.length > 2);
         const ansNorm = normalizeArabic(val);
         const hits = kw.filter(w => ansNorm.includes(w)).length;
@@ -2638,7 +2621,6 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     });
 
     $("quizNextBtn").addEventListener("click", () => {
-      // Save text answer if user typed without pressing confirm
       const q = currentExam.questions[quizState.idx];
       if ((q.type === "fill" || q.type === "essay") && !quizState.answers[quizState.idx]) {
         const val = $("quizTextAnswerInput").value.trim();
@@ -2694,7 +2676,6 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       $("resultEncourageMsg").textContent = enc.msg;
       $("resultVerifyCode").textContent = `رمز التحقق: ${quizState.verifyCode} • الطالب: ${quizState.studentName}`;
 
-      // Build Review List
       const rev = $("quizReviewList");
       rev.innerHTML = "";
       rev.classList.add("hidden");
@@ -2716,7 +2697,6 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
 
       if (pct >= 60) launchConfetti();
 
-      // Store last result summary for WhatsApp button
       quizState.finalSummary = {
         studentName: quizState.studentName,
         studentClass: quizState.studentClass,
@@ -2728,7 +2708,6 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         verifyCode: quizState.verifyCode
       };
 
-      // Auto-submit to Google Sheets Webhook if configured
       const cfg = studentLinkConfig || getIdentity();
       hideStatus($("autoSubmitStatus"));
       if (cfg.webhookUrl) {
@@ -2747,7 +2726,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       }
     }
 
-    $("sendScoreWhatsappBtn").addEventListener("click", () => {
+    $("sendScoreWhatsappBtn").addEventListener("click", async () => {
       const s = quizState.finalSummary;
       if (!s) return;
       const cfg = studentLinkConfig || getIdentity();
@@ -2760,10 +2739,14 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         `رمز التحقق: ${s.verifyCode}`
       ].join("\n");
 
-      const waUrl = cfg.whatsapp
-        ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank");
+      if (cfg.whatsapp) {
+        window.location.href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
+      } else {
+        const shared = await shareTextNativeOrWeb("نتيجة الاختبار", msg, undefined);
+        if (!shared) {
+          window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        }
+      }
     });
 
     $("retryQuizBtn").addEventListener("click", () => refreshQuizStartScreen());
@@ -2829,6 +2812,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       const W = 1240, H = 1754;
       const M = 76;
       const contentW = W - M * 2;
+      const FONT_STACK = '"Segoe UI", "Noto Sans Arabic", "Tajawal", Tahoma, Arial, sans-serif';
       const id = getIdentity();
       const st = computeExamStats(exam);
       const canvases = [];
@@ -2843,11 +2827,9 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         ctx.textAlign = "right";
         ctx.textBaseline = "top";
 
-        // White sheet
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, W, H);
 
-        // Formal double decorative border
         ctx.strokeStyle = "#8a3a04";
         ctx.lineWidth = 4;
         ctx.strokeRect(36, 36, W - 72, H - 72);
@@ -2858,42 +2840,37 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         y = 74;
 
         if (pageNum === 1) {
-          // Header banner box
           ctx.fillStyle = isAnswerKey ? "#ecfdf5" : "#fffbeb";
           ctx.fillRect(M, y, contentW, 185);
           ctx.strokeStyle = isAnswerKey ? "#15803d" : "#b45309";
           ctx.lineWidth = 2.5;
           ctx.strokeRect(M, y, contentW, 185);
 
-          // School / Teacher right side
           ctx.fillStyle = "#1f2937";
-          ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+          ctx.font = `bold 24px ${FONT_STACK}`;
           ctx.fillText(id.school || "نموذج امتحاني رسمي", W - M - 18, y + 18);
-          ctx.font = "22px Tahoma, Arial, sans-serif";
+          ctx.font = `22px ${FONT_STACK}`;
           ctx.fillText(`المادة: ${id.subject || exam.examTitle}`, W - M - 18, y + 56);
           if (id.teacher) {
             ctx.fillText(`المعلم: ${id.teacher}`, W - M - 18, y + 92);
           }
 
-          // Left side metadata
           ctx.textAlign = "left";
-          ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+          ctx.font = `bold 22px ${FONT_STACK}`;
           ctx.fillText(`الدرجة الكلية: ${st.totalMarks} درجة`, M + 18, y + 18);
-          ctx.font = "21px Tahoma, Arial, sans-serif";
+          ctx.font = `21px ${FONT_STACK}`;
           ctx.fillText(`الزمن: ${id.duration || 30} دقيقة`, M + 18, y + 56);
           ctx.fillText(`التاريخ: ${exam.createdAt || new Date().toLocaleDateString("ar-EG")}`, M + 18, y + 92);
 
-          // Centered Main Title
           ctx.textAlign = "center";
           ctx.fillStyle = isAnswerKey ? "#14532d" : "#8a3a04";
-          ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+          ctx.font = `bold 30px ${FONT_STACK}`;
           const mainTitle = isAnswerKey ? `سلم التصحيح — ${exam.examTitle}` : exam.examTitle;
           ctx.fillText(mainTitle, W / 2, y + 134);
 
           ctx.textAlign = "right";
           y += 206;
 
-          // Student name box (only for Student version)
           if (!isAnswerKey) {
             ctx.fillStyle = "#f9fafb";
             ctx.fillRect(M, y, contentW, 64);
@@ -2901,7 +2878,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
             ctx.lineWidth = 1.5;
             ctx.strokeRect(M, y, contentW, 64);
             ctx.fillStyle = "#111827";
-            ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+            ctx.font = `bold 23px ${FONT_STACK}`;
             ctx.fillText("اسم الطالب: .........................................................", W - M - 18, y + 19);
             ctx.textAlign = "left";
             ctx.fillText(`العلامة:  ........ / ${st.totalMarks}`, M + 18, y + 19);
@@ -2918,50 +2895,48 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
       const letters = ["أ", "ب", "ج", "د", "هـ"];
 
       exam.questions.forEach((q, i) => {
-        // Measure block height roughly to prevent clipping across pages
-        ctx.font = "bold 25px Tahoma, Arial, sans-serif";
-        const qLines = wrapArabicLines(ctx, `${i + 1}) ${q.questionText}`, contentW - 130);
-        let estH = qLines.length * 38 + 26;
-        if (q.options && q.options.length) estH += q.options.length * 40 + 10;
-        if (q.type === "essay" && !isAnswerKey) estH += 110;
-        if (isAnswerKey) estH += 85;
+        ctx.font = `bold 25px ${FONT_STACK}`;
+        const qLines = wrapArabicLines(ctx, `${i + 1}) ${q.questionText}`, contentW - 140);
+        let estH = qLines.length * 38 + 30;
+        if (q.options && q.options.length) estH += q.options.length * 42 + 12;
+        if (q.type === "essay" && !isAnswerKey) estH += 116;
+        if (isAnswerKey) estH += 90;
 
-        if (y + estH > H - 110) {
+        if (y + estH > H - 115) {
           startNewPage(canvases.length + 1);
         }
 
-        // Question card light band
         ctx.fillStyle = "#fdfbf7";
         ctx.fillRect(M, y, contentW, qLines.length * 38 + 18);
         ctx.strokeStyle = "#e5dfd3";
         ctx.lineWidth = 1.2;
         ctx.strokeRect(M, y, contentW, qLines.length * 38 + 18);
 
-        // Marks pill on left
         ctx.textAlign = "left";
         ctx.fillStyle = "#8a3a04";
-        ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+        ctx.font = `bold 20px ${FONT_STACK}`;
         ctx.fillText(`(${q.marks} درجة)`, M + 14, y + 12);
 
-        // Question text
         ctx.textAlign = "right";
         ctx.fillStyle = "#111827";
-        ctx.font = "bold 25px Tahoma, Arial, sans-serif";
+        ctx.font = `bold 25px ${FONT_STACK}`;
         qLines.forEach((ln, li) => {
           ctx.fillText(ln, W - M - 14, y + 10 + li * 38);
         });
         y += qLines.length * 38 + 28;
 
-        // Options
         if (q.options && q.options.length) {
-          ctx.font = "23px Tahoma, Arial, sans-serif";
           q.options.forEach((opt, oi) => {
             const isAns = isAnswerKey && normalizeArabic(opt) === normalizeArabic(q.correctAnswer);
             ctx.fillStyle = isAns ? "#15803d" : "#1f2937";
-            if (isAns) ctx.font = "bold 23px Tahoma, Arial, sans-serif";
-            else ctx.font = "23px Tahoma, Arial, sans-serif";
+            ctx.font = isAns ? `bold 23px ${FONT_STACK}` : `23px ${FONT_STACK}`;
             const prefix = isAns ? `✔ (${letters[oi] || (oi + 1)}) ` : `○ (${letters[oi] || (oi + 1)}) `;
             const oLines = wrapArabicLines(ctx, prefix + opt, contentW - 50);
+            if (y + oLines.length * 34 > H - 115) {
+              startNewPage(canvases.length + 1);
+              ctx.fillStyle = isAns ? "#15803d" : "#1f2937";
+              ctx.font = isAns ? `bold 23px ${FONT_STACK}` : `23px ${FONT_STACK}`;
+            }
             oLines.forEach(ol => {
               ctx.fillText(ol, W - M - 36, y);
               y += 34;
@@ -2970,8 +2945,8 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
           });
         }
 
-        // Essay dashed answer lines for student
         if (q.type === "essay" && !isAnswerKey) {
+          if (y + 115 > H - 115) startNewPage(canvases.length + 1);
           ctx.strokeStyle = "#9ca3af";
           ctx.setLineDash([8, 6]);
           ctx.lineWidth = 1.5;
@@ -2986,13 +2961,13 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
           y += 14;
         }
 
-        // Answer key box
         if (isAnswerKey) {
-          ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+          ctx.font = `bold 21px ${FONT_STACK}`;
           const ansLines = wrapArabicLines(ctx, `الإجابة النموذجية: ${q.correctAnswer}`, contentW - 36);
+          ctx.font = `20px ${FONT_STACK}`;
           const noteLines = q.sourceNote ? wrapArabicLines(ctx, `التعليل: ${q.sourceNote}`, contentW - 36) : [];
           const boxH = (ansLines.length + noteLines.length) * 30 + 20;
-          if (y + boxH > H - 105) startNewPage(canvases.length + 1);
+          if (y + boxH > H - 110) startNewPage(canvases.length + 1);
           ctx.fillStyle = "#f0fdf4";
           ctx.fillRect(M + 10, y, contentW - 20, boxH);
           ctx.strokeStyle = "#86efac";
@@ -3000,8 +2975,9 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
           ctx.strokeRect(M + 10, y, contentW - 20, boxH);
           ctx.fillStyle = "#14532d";
           let ay = y + 10;
+          ctx.font = `bold 21px ${FONT_STACK}`;
           ansLines.forEach(al => { ctx.fillText(al, W - M - 24, ay); ay += 30; });
-          ctx.font = "20px Tahoma, Arial, sans-serif";
+          ctx.font = `20px ${FONT_STACK}`;
           noteLines.forEach(nl => { ctx.fillText(nl, W - M - 24, ay); ay += 30; });
           y += boxH + 10;
         }
@@ -3009,13 +2985,12 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
         y += 16;
       });
 
-      // Footers on all pages
       const totalP = canvases.length;
       canvases.forEach((c, idx) => {
         const fctx = c.getContext("2d");
         fctx.direction = "rtl";
         fctx.fillStyle = "#6b7280";
-        fctx.font = "19px Tahoma, Arial, sans-serif";
+        fctx.font = `19px ${FONT_STACK}`;
         fctx.textAlign = "center";
         fctx.fillText(`صفحة ${idx + 1} من ${totalP}${id.teacher ? "  —  " + id.teacher : ""}`, W / 2, H - 84);
       });
@@ -3093,7 +3068,7 @@ ${extraNotes ? "ملاحظات إضافية: " + extraNotes : ""}
     }
 
     /* ============================================================
-       PAGE 4: EXPORT HANDLERS (PDF, PNG, WORD, STANDALONE HTML, LINK)
+       PAGE 4: EXPORTS & STUDENT LINK
     ============================================================ */
     function refreshExportScreen() {
       const hasExam = !!(currentExam && currentExam.questions && currentExam.questions.length);
@@ -3230,12 +3205,21 @@ ${qHtml}
 
     $("exportInteractiveHtmlBtn").addEventListener("click", async () => {
       if (!currentExam) return;
-      showStatus($("exportStatus"), "جارٍ بناء ملف الاختبار التفاعلي المستقل للطلاب...", "info");
+      showStatus($("exportStatus"), "جارٍ بناء ملف الاختبار التفاعلي النظيف للطلاب...", "info");
       try {
         const payload = buildStudentPayloadObject();
         const encoded = await encodePayloadForUrl(payload);
-        // Embed current full HTML with pre-injected hash token so student opens straight into Student Mode offline!
-        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        // Clone DOM and scrub all teacher-only dynamic nodes & secret input values
+        const cloneDoc = document.documentElement.cloneNode(true);
+        ["fileList", "editorQuestionsList", "bankList", "pngPreviewGallery", "quizReviewList"].forEach(cid => {
+          const el = cloneDoc.querySelector("#" + cid);
+          if (el) el.innerHTML = "";
+        });
+        ["apiKey", "generatedStudentLink", "cfgWhatsapp", "cfgPagesUrl", "cfgWebhookUrl"].forEach(iid => {
+          const el = cloneDoc.querySelector("#" + iid);
+          if (el) el.removeAttribute("value");
+        });
+        let fullHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
         const injectScript = `<script>window.__EMBEDDED_QUIZ_TOKEN__ = ${JSON.stringify(encoded)};<\/script>`;
         fullHtml = fullHtml.replace("</head>", injectScript + "\n</head>");
         const b64 = stringToBase64Utf8(fullHtml);
@@ -3246,16 +3230,16 @@ ${qHtml}
       }
     });
 
-    $("buildStudentLinkBtn").addEventListener("click", async () => {
-      if (!currentExam) return;
+    async function generateStudentLinkNow() {
+      if (!currentExam) return "";
       const id = getIdentity();
       let baseUrl = id.pagesUrl;
       if (!baseUrl && window.location.protocol.startsWith("http")) {
         baseUrl = window.location.origin + window.location.pathname;
       }
       if (!baseUrl) {
-        showStatus($("exportStatus"), "أدخل رابط GitHub Pages الخاص بك أولاً في تبويب «الإعدادات»، أو استخدم زر «تصدير ملف الاختبار التفاعلي (.html)» الذي يعمل فوراً بلا رابط!", "error");
-        return;
+        showStatus($("exportStatus"), "أدخل رابط GitHub Pages أولاً في تبويب «الإعدادات» ثم اضغط حفظ، أو استخدم زر «تصدير ملف اختبار تفاعلي (.html)» بالأسفل.", "error");
+        return "";
       }
       const payload = buildStudentPayloadObject();
       const token = await encodePayloadForUrl(payload);
@@ -3263,8 +3247,11 @@ ${qHtml}
       $("generatedStudentLink").value = link;
       $("generatedStudentLink").classList.remove("hidden");
       $("linkActionRow").classList.remove("hidden");
-      showStatus($("exportStatus"), `تم إنشاء رابط الطلاب بنجاح (${link.length} حرفاً). يمكنك نسخه أو إرساله مباشرة على واتساب.`, "success");
-    });
+      showStatus($("exportStatus"), `تم إنشاء رابط الطلاب بنجاح (${link.length} حرفاً). يمكنك نسخه أو مشاركته مباشرة للمجموعات.`, "success");
+      return link;
+    }
+
+    $("buildStudentLinkBtn").addEventListener("click", () => generateStudentLinkNow());
 
     $("copyStudentLinkBtn").addEventListener("click", async () => {
       const link = $("generatedStudentLink").value;
@@ -3274,23 +3261,23 @@ ${qHtml}
         showStatus($("exportStatus"), "تم نسخ رابط الاختبار بنجاح!", "success");
       } catch (_) {
         $("generatedStudentLink").select();
-        showStatus($("exportStatus"), "حدد الرابط وانسخه.", "info");
+        try { document.execCommand("copy"); showStatus($("exportStatus"), "تم نسخ الرابط.", "success"); }
+        catch (__) { showStatus($("exportStatus"), "حدد الرابط وانسخه يدوياً.", "info"); }
       }
     });
 
     $("shareStudentLinkWaBtn").addEventListener("click", async () => {
-      if (!$("generatedStudentLink").value) {
-        await $("buildStudentLinkBtn").click();
-      }
-      const link = $("generatedStudentLink").value;
+      let link = $("generatedStudentLink").value;
+      if (!link) link = await generateStudentLinkNow();
       if (!link) return;
       const text = `📝 اختبار تفاعلي جديد: ${currentExam.examTitle}\nاضغط الرابط للإجابة ومعرفة علامتك فوراً:\n${link}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      const shared = await shareTextNativeOrWeb(currentExam.examTitle, text, link);
+      if (!shared) {
+        window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
     });
 
-    $("previewStudentModeBtn").addEventListener("click", () => {
-      navigateTo("quiz");
-    });
+    $("previewStudentModeBtn").addEventListener("click", () => navigateTo("quiz"));
 
     /* ============================================================
        BACKUP & RESTORE BANK
@@ -3328,7 +3315,7 @@ ${qHtml}
     });
 
     /* ============================================================
-       BOOTSTRAPPING & STUDENT-ONLY MODE DETECTION
+       BOOTSTRAPPING & STUDENT-ONLY MODE
     ============================================================ */
     async function enterStudentOnlyMode(token) {
       const decoded = await decodePayloadFromUrl(token);
@@ -3354,7 +3341,6 @@ ${qHtml}
       loadBank();
       updateTotalsUI();
 
-      // Check for embedded standalone quiz or URL #quiz= token
       let token = window.__EMBEDDED_QUIZ_TOKEN__ || "";
       if (!token && window.location.hash.startsWith("#quiz=")) {
         token = window.location.hash.slice(6);
@@ -3371,7 +3357,6 @@ ${qHtml}
         } catch (_) {}
       }
 
-      // Teacher studio mode: restore last active exam
       try {
         const savedCur = localStorage.getItem("exam_current_v2");
         if (savedCur) currentExam = JSON.parse(savedCur);
